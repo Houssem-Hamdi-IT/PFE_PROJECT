@@ -1,5 +1,5 @@
 const consultantJuridique = require('../models/consultantJuridique.model');
-const Utilisateur = require('../models/utilisateur.model');
+const Utilisateur = require('../models/user.model');
 const bcryptjs = require('bcryptjs');
 const uploadImage = require('../middleware/multer');
 const consultantJuridiqueController = {};

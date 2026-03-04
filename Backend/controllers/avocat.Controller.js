@@ -1,5 +1,5 @@
 const Avocat = require('../models/avocat.model');
-const Utilisateur = require('../models/utilisateur.model');
+const User = require('../models/user.model');
 const bcryptjs = require('bcryptjs');
 const uploadImage = require('../middleware/multer');
 const avocatController = {}; //Initilisation de l'objet avocatController pour stocker les méthodes du contrôleur.
