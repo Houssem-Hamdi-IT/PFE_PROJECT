@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.background-video-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  /* Overlay très clair, sans effet d'ombre foncée */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+  z-index: 1;
+}
+
+.background-content {
+  position: relative;
+  min-height: 100vh;
+  z-index: 2;
+}

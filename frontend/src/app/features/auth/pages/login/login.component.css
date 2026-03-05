@@ -1,0 +1,200 @@
+/* Full page background matching your main theme */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #F4EFEA 100%);
+  padding: 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* The Login Card */
+.auth-card {
+  /* 1. Semi-transparent background (so the blur can show through) */
+  background: rgba(255, 255, 255, 0.65); /* Change 0.65 to make it more or less clear */
+  
+  /* 2. The magic blur effect */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); /* Required for Safari browsers */
+  
+  /* Sizing and spacing */
+  width: 100%;
+  max-width: 450px;
+  padding: 2.5rem;
+  
+  /* 3. Combined borders and radius */
+  border-radius: 20px; 
+  border: 3px solid #E38B2C;
+  
+  /* 4. Combined shadows (external float + internal ring) */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), inset 0 0 0 1px #E38B2C; 
+}
+
+/* Header Text & Logo */
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-logo {
+  width: 300px;
+  margin-bottom: 1rem;
+  font-size: 100px;
+}
+
+.auth-header h2 {
+  color: var(--text-grey);
+  font-size: 1.8rem;
+  margin: 0 0 0.5rem;
+}
+
+.auth-header p {
+  color: #7a7a7a;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-grey);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a0a0a0;
+  font-size: 1rem;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 15px 12px 45px; /* Extra padding on left for the icon */
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: var(--text-grey);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  box-sizing: border-box;
+}
+
+/* Orange glow when typing */
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(211, 112, 30, 0.15);
+}
+
+.input-wrapper input:focus + .input-icon {
+  color: var(--primary);
+}
+
+/* Options (Remember me & Forgot password) */
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  font-size: 0.85rem;
+}
+
+.remember-me {
+  color: var(--text-grey);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  accent-color: var(--primary); /* Makes the checkbox orange */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.forgot-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Main Submit Button */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #C66A1C, #E38B2C);
+  color: #000000;
+  border: var(--primary);
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(211, 112, 30, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(211, 112, 30, 0.4);
+  
+}
+
+/* Footer Links */
+.auth-footer {
+  margin-top: 2rem;
+  text-align: center;
+  border-top: 1px solid #eaeaea;
+  padding-top: 1.5rem;
+}
+
+.auth-footer p {
+  color: #7a7a7a;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.register-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0a0a0;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.back-link:hover {
+  color: var(--primary);
+}

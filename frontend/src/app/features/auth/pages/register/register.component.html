@@ -1,0 +1,62 @@
+<div class="auth-page">
+  <div class="auth-card">
+    
+    <div class="auth-header">
+      <img src="/assets/logo.png" alt="MBM Logo" class="auth-logo" />
+      <h2>Inscription</h2>
+      <p>Rejoignez la plateforme MBM</p>
+    </div>
+
+    <form class="auth-form">
+      
+      <div class="form-group">
+        <label for="fullname">Nom Complet</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" id="fullname" placeholder="zid othmen " required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse Email</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="email" placeholder="AVOCAT@mbm.com" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirmer le mot de passe</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="confirm-password" placeholder="••••••••" required />
+        </div>
+      </div>
+
+      <div class="auth-options">
+        <label class="remember-me terms-label">
+          <input type="checkbox" required /> J'accepte les <a href="#" class="forgot-link">Conditions d'Utilisation</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-submit">S'inscrire</button>
+      
+    </form>
+
+    <div class="auth-footer">
+      <p>Vous avez déjà un compte ? <a routerLink="/login" class="register-link">Connectez-vous</a></p>
+      <a routerLink="/" class="back-link">
+        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+      </a>
+    </div>
+
+  </div>
+</div>

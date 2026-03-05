@@ -1,0 +1,898 @@
+/* ---------- Variables ---------- */
+:root {
+  /* Palette fournie */
+  --primary: #D3701E;             /* Orange principal */
+  --primary-dark: #B55C16;        /* Orange un peu plus sombre */
+  --bg-dark: #3C2415;             /* Marron sombre (fond général) */
+  --bg-panel: #533020;            /* Variante plus claire pour les panneaux */
+  --card-bg: #F9F7F2;             /* Fond beige clair pour les cartes */
+  --text-white: #ffffff;
+  --text-muted: rgba(249, 247, 242, 0.8);
+  --text-grey: #4A4A4A;           /* Gris texte */
+  --gold: #D3701E;
+  --gold-light: #DFA35C;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --transition: 0.25s ease;
+  /* Glass / frosted cards */
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(229, 229, 229, 0.85);
+  --shadow-float: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --shadow-float-strong: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.home-page {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  /* Fond sans image, en dégradé marron -> beige */
+  background: linear-gradient(180deg, var(--bg-dark) 0%, #F4EFEA 55%, #F9F7F2 100%);
+  color: var(--text-white);
+}
+
+/* La div pattern ne fait plus rien, on la garde juste comme wrapper neutre */
+.page-bg-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Nav bar sans header plein ---------- */
+.site-header {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  /* Add padding here so it doesn't touch the very pixel-edge of the screen */
+  padding: 0;
+  background: transparent;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Packs everything to the right */
+  width: 100%;
+  
+  /* THE FIX: This overrides the .container class so it goes full screen */
+  max-width: 100% !important; 
+  margin: 0;
+  padding: 0;
+}
+
+/* On masque le logo dans la nav, tu l’as déjà dans le hero */
+.header-logo {
+  display: none;
+}
+
+.header-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem; /* Space between the text links and the buttons */
+  margin-left: auto;
+    margin-right: 40px; /* Change to -30px, -40px, etc., to push it further */
+
+}
+
+.nav-link {
+  color: #2B1A12; 
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600; /* Made slightly bolder for better readability */
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--gold-light));
+  border-radius: 2px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.btn-header-login {
+  background: #ffffff;
+  color: #2B1A12;
+  border: 1px solid var(--primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.btn-header-login:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btn-header-inscription {
+  background: linear-gradient(135deg, #C66A1C, #E38B2C);
+  color: var(--text-white);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.btn-header-inscription:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(233, 115, 42, 0.5);
+}
+
+
+/* ---------- Hero section ---------- */
+.hero {
+  padding: 2rem 0 3rem;
+}
+
+.hero-inner {
+  max-width: 1100px;
+margin: 120px auto 40px;  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 60px;
+  color: #fff;
+  background-image: url('/assets/hero-mbm.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Coins arrondis sauf bas-gauche (aigu) */
+  border-radius: 22px 22px 22px 0;
+  position: relative;
+  overflow: visible;
+  /* Parallélogramme avec coins arrondis */
+  transform: skewX(-10deg);
+  transform-origin: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  border: 7px solid #C66A1C;
+}
+
+/* On “dé-skew” le contenu pour qu’il reste droit */
+.hero-inner > * {
+  transform: skewX(10deg);
+}
+
+.hero-panel {
+  max-width: 520px;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.hero-label {
+  margin: 0 0 0.25rem;
+  font-size: 32px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-title {
+  margin: 0 0 0.75rem;
+  font-size: 32px;
+  font-weight: 700;
+  color: #D3701E;
+  line-height: 1.2;
+}
+
+.hero-desc {
+  margin: 0 0 1.5rem;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  max-width: 43ch;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-login {
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  background: #ffffff;
+  color: #333;
+}
+
+.btn-hero-login:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-hero-inscription {
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  background: linear-gradient(135deg, #d4a373, #D3701E);
+  color: #ffffff;
+}
+
+.btn-hero-inscription:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(233, 115, 42, 0.45);
+}
+
+.hero-visual {
+  width: 420px;
+  height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+/* Position the logo at the top center, overlapping the border */
+.hero-logo {
+  position: absolute;
+  top: -30px; /* Adjust as needed to overlap the border */
+  left: 50%;
+  
+  transform: translate(-50%, -50%) skewX(10deg) !important;
+  z-index: 10;
+}
+
+/* Style and size the logo image */
+.hero-logo img {
+  width: 600px; /* Adjust size as needed */
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  
+  /* Optional: Adds a nice shadow and background so it pops against the border */
+
+}
+
+
+/* ---------- Feature cards ---------- */
+.features {
+  padding: 0 0 2.5rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  perspective: 1200px;
+}
+
+.feature-card {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transition: transform var(--transition), box-shadow var(--transition), box-shadow 0.25s ease;
+}
+
+.feature-card::before,
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Animated bar moving around border */
+.feature-card::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    var(--primary) 10%,
+    transparent 20%,
+    transparent 45%,
+    var(--gold-light) 55%,
+    transparent 65%,
+    transparent 85%,
+    var(--primary) 95%,
+    transparent 100%
+  );
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cardSpin 2.2s linear infinite;
+}
+
+/* Soft glow */
+.feature-card::after {
+  background: conic-gradient(from 0deg, rgba(211, 112, 30, 0.0), rgba(211, 112, 30, 0.55), rgba(223, 163, 92, 0.2), rgba(211, 112, 30, 0.0));
+  filter: blur(10px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  animation: cardSpin 2.2s linear infinite;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px) scale(1.02) rotateX(2deg);
+  box-shadow: var(--shadow-float-strong);
+}
+
+.feature-card:hover::before,
+.feature-card:hover::after,
+.feature-card:focus-within::before,
+.feature-card:focus-within::after {
+  opacity: 1;
+}
+
+.feature-card:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.feature-card:focus-within {
+  outline: 2px solid rgba(211, 112, 30, 0.35);
+  outline-offset: 4px;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.75rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(229, 229, 229, 0.7);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon img {
+  max-width: 32px;
+  max-height: 32px;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 0.01em;
+}
+
+.feature-card h3::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin: 0.55rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C66A1C, #E38B2C);
+  opacity: 0.9;
+}
+
+/* ---------- Publications (light section) ---------- */
+.publications {
+  padding: 2.5rem 0 3.5rem;
+  /* Transparent pour laisser voir la vidéo, avec légère plaque floutée sous les cartes */
+  background: transparent;
+  color: var(--text-grey);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-line {
+  width: 60px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--gold-light));
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.pub-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(212, 160, 74, 0.25);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.pub-card::before,
+.pub-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pub-card::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    var(--primary) 12%,
+    transparent 24%,
+    transparent 50%,
+    var(--gold-light) 62%,
+    transparent 74%,
+    transparent 88%,
+    var(--primary) 96%,
+    transparent 100%
+  );
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cardSpin 2.4s linear infinite;
+}
+
+.pub-card::after {
+  background: conic-gradient(from 0deg, rgba(211, 112, 30, 0.0), rgba(211, 112, 30, 0.45), rgba(223, 163, 92, 0.18), rgba(211, 112, 30, 0.0));
+  filter: blur(12px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  animation: cardSpin 2.4s linear infinite;
+}
+
+.pub-card:hover {
+  transform: translateY(-6px) scale(1.02) rotateX(2deg);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.22);
+}
+
+.pub-card:hover::before,
+.pub-card:hover::after,
+.pub-card:focus-within::before,
+.pub-card:focus-within::after {
+  opacity: 1;
+}
+
+.pub-card:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.pub-card:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card::before,
+  .feature-card::after,
+  .pub-card::before,
+  .pub-card::after {
+    animation: none;
+  }
+}
+.pub-card-image {
+  height: 140px;
+  overflow: hidden;
+  background: #e8e4df;
+}
+
+.pub-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pub-card-body {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.pub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.pub-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-grey);
+}
+
+.pub-badge {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pub-badge.blue { background: #3c7fe6; }
+.pub-badge.red  { background: #dc3545; }
+.pub-badge.green { background: #2eaf6f; }
+
+.pub-date {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--primary);
+}
+
+.pub-description {
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  color: var(--text-grey);
+  line-height: 1.4;
+}
+
+.btn-details {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: var(--primary);
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  width: 100%;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+    background-color: var(--primary-dark);
+
+}
+
+.btn-details:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(233, 115, 42, 0.35);
+  color: var(--primary-dark);
+  background-color: var(--primary-dark);
+}
+
+/* ---------- Footer (dark) ---------- */
+.site-footer {
+  max-width: 2000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background-image: url('/assets/mbm-footer1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  
+
+  clip-path: polygon(
+    100px 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    10px   120px
+  );
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  border-top-left-radius: 100px; /* arrondi */
+
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1.1fr 1fr;
+  gap: 3rem;
+  font-size: 0.88rem;
+}
+
+.footer-logo-wrap {
+  margin-bottom: 0.1rem;
+}
+
+.logo-svg-footer {
+  width: 90px;
+  height: 50px;
+}
+.logo-img-footer {
+  width: 130px; /* Keeps the logo the same size as the old SVG */
+  height: auto; /* Ensures the image doesn't stretch or warp */
+  display: block;
+}
+
+.footer-copy {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+}
+
+/* Container for the rectangle links */
+.footer-links {
+  /* This keeps the title on top, but puts the links in a flexible container */
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start;
+}
+
+/* Create the rectangle wrap for the links */
+.footer-links-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Space between the rectangles */
+  margin-top: 10px;
+}
+
+/* Style the links as clean, smaller text */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0; /* Greatly reduced padding so they are smaller */
+  background: transparent; /* Eliminated background */
+  border: none; /* Eliminated border */
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 1rem; /* Made the text slightly smaller */
+  font-weight: 400;
+  transition: all var(--transition);
+  position: relative;
+  top: -8px; /* Increase to -12px to go higher, or -4px for less */
+}
+
+/* New, cleaner hover effect for plain text links */
+.footer-links a:hover {
+  color: var(--primary); /* Turns orange */
+  background: transparent;
+  border: none;
+  box-shadow: none; /* Removes the glowing box shadow from before */
+  transform: translateX(5px); /* Slides slightly to the right instead of lifting up */
+}
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  color: var(--primary); /* Transforme la couleur en orange */
+  text-align: center;    /* Centre le texte du titre */
+  width: 100%;           /* Assure que le titre prend toute la largeur pour bien se centrer */
+  margin: 0 0 0.8rem;    /* Ajoute un petit espace sous le titre */
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Align the icon and the text perfectly on the same line */
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between the icon and the text */
+  margin: 0 0 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.footer-links,
+.footer-contact,
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* C'EST CETTE LIGNE QUI CENTRE LES TEXTES SOUS LE TITRE */
+}
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  color: var(--primary);
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center; /* Keeps them centered like you asked before */
+}
+/* Si vous avez encore le margin-left de tout à l'heure, vous pouvez l'enlever ou le réduire */
+.footer-links {
+  margin-left: 0; 
+}
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  width: 100%;
+}
+
+/* Size your custom contact icons */
+.contact-icon {
+  width: 18px;  /* Adjust this to make the icons larger or smaller */
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.icon-text {
+  color: var(--gold);
+  margin-right: 0.25rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.custom-social-icon {
+  width: 18px;        /* Adjust this size to make the icons bigger or smaller inside the circle */
+  height: 18px;
+  object-fit: contain; /* Ensures the icons keep their original proportions */
+  display: block;
+}
+
+.social-icons a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.social-icons a:hover {
+  background: var(--text-white);
+  color: #0f0d0a;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 28px 28px;
+    transform: skewX(-6deg);
+    border-radius: 18px 18px 18px 0;
+  }
+
+  .hero-inner > * {
+    transform: skewX(6deg);
+  }
+
+  .hero-visual {
+    order: -1;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-nav {
+    display: none;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-svg {
+    width: 80px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-actions {
+    flex-wrap: wrap;
+  }
+
+  .btn-header-login,
+  .btn-header-inscription {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn-hero-login,
+  .btn-hero-inscription {
+    width: 100%;
+    justify-content: center;
+  }
+}
