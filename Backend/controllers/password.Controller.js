@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
-const User = require("../models/User.model");
+const User = require("../models/user.model");  // Assurez-vous que le chemin est correct
 const { sendMail } = require("../utils/sendEmail");
 
 const passwordController = {};

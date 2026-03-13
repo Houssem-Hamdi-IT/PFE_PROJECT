@@ -3,7 +3,6 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 const Role = require('../models/Role.model'); 
 const path = require('path');
-
 const authController = {};
 
 authController.login = async (req, res) => {
@@ -96,4 +95,5 @@ authController.getUserInfo = async (req, res) => {
         res.status(500).json({ message: "Erreur serveur." });
     }
 };
+
 module.exports = authController;

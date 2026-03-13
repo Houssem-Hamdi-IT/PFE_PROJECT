@@ -1,8 +1,6 @@
 const Role=require('../models/Role.model');
 const User=require('../models/user.model');
 const {sendMail}=require('../utils/sendEmail');
-
-
 const roleController={};
 
 roleController.createRole=async(req , res)=>{
@@ -21,6 +19,7 @@ roleController.createRole=async(req , res)=>{
     }
     
 };
+
 roleController.assignRoleToUser = async (req, res) => {
     try {
         const { userId, roleId } = req.body;
@@ -49,7 +48,7 @@ roleController.assignRoleToUser = async (req, res) => {
         const content=`
         <p>Bonjour ${user.prenom} ${user.nom},</p>
         <p>Votre rôle a été mis à jour avec succès. Vous êtes désormais ${role.nom}. et votre compte sera activé</p>
-        <p>Cordialement,<br>Centre juridique Tunisair</p>
+        <p>Cordialement,<br>Centre juridique MBM</p>
         `
         sendMail(user.email, subject, content, true);
 
@@ -70,6 +69,7 @@ roleController.assignRoleToUser = async (req, res) => {
         res.status(500).json({ message: "Erreur lors de l'assignation." });
     }
 };
+
 roleController.getAllRoles=async(req,res)=>{
     try{
         const roles= await Role.find();
@@ -79,6 +79,7 @@ roleController.getAllRoles=async(req,res)=>{
         res.status(500).json({message:'Erreur serveur lors de la récupuration des roles'});
     }
 };
+
 roleController.deleteRole=async(req,res)=>{
     try{
         const roleId= req.params.id;
@@ -94,6 +95,7 @@ roleController.deleteRole=async(req,res)=>{
 
         }
 };
+
  roleController.updateRole=async(req,res)=>{
         try{
             const roleId= req.params.id;
@@ -108,7 +110,5 @@ roleController.deleteRole=async(req,res)=>{
             res.status(500).json({message:'erreur serveur'});
         }
 };
-
-
 
 module.exports=roleController;

@@ -4,7 +4,7 @@ const Schema = mongoose.Schema;
 //Préparation du schéma de données pour les avocats.
 const avocatSchema = new Schema(
     {
-        utilisateur: {type: Schema.Types.ObjectId, ref: 'Utilisateur', required: true}, //Référence à l'utilisateur associé à l'avocat.
+        utilisateur: {type: Schema.Types.ObjectId, ref: 'User', required: true}, //Référence à l'utilisateur associé à l'avocat.
         adresse: {type: String, required: true},
         dateDebutConvention: {type: Date, default: null},
         dateFinConvention: {type: Date, default: null},

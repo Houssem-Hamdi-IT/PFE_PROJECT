@@ -14,4 +14,5 @@ const roleMiddleware = (...roles) => {
   };
   
   module.exports = roleMiddleware;
-  
+
+  // Role-based access control (RBAC) middleware for Express.js
