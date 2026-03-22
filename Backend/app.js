@@ -5,6 +5,10 @@ const consultantJuridiqueRoutes = require('./routes/consultantJuridiqueRoutes');
 const avocatRoutes = require('./routes/avocatRoutes');
 const roleRoutes=require('./routes/roleRoutes');
 const authRoutes=require('./routes/authRoutes');
+const affaireRoutes = require('./routes/affaireRoutes');
+const contratRoutes = require('./routes/contratRoutes');
+
+
 
 app.use('/uploads', express.static('uploads')); //Permet d'accéder aux fichiers dans le dossier uploads.
 app.use(cors()); //L'app utilise cors
@@ -14,5 +18,9 @@ app.use('/consultantJuridique', consultantJuridiqueRoutes);
 app.use('/avocat', avocatRoutes);
 app.use('/roles',roleRoutes);
 app.use('/auth',authRoutes);
+app.use('/affaire', affaireRoutes);
+app.use('/contrat', contratRoutes);
+
+
 
 module.exports = app; //Exportation de l'app pour pouvoir l'utiliser dans d'autres fichiers

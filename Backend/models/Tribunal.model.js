@@ -1,0 +1,18 @@
+const mongoose = require('mongoose');
+
+const tribunalSchema = new mongoose.Schema({
+  nom: { type: String, required: true },
+  adresse: { type: String, required: true },
+  ville: { type: String },
+  telephone: { type: String },
+  email: { type: String },
+  typeTribunal: { type: String, enum: ['Cour d\'Appel', 'Première Instance','Cassasion'], required: true },
+  etatTribunal: {
+    type: Boolean,
+    required: true, 
+    default: true,  
+  },
+  imagetribunal: { type: String }, 
+});
+
+module.exports = mongoose.model('Tribunal', tribunalSchema);

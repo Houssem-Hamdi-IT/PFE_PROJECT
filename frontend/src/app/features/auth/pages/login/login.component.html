@@ -7,13 +7,20 @@
       <p>Accédez à votre espace de gestion juridique</p>
     </div>
 
-    <form class="auth-form">
+    <form class="auth-form" (ngSubmit)="onSubmit()">
       
       <div class="form-group">
         <label for="email">Adresse Email</label>
         <div class="input-wrapper">
           <i class="fas fa-envelope input-icon"></i>
-          <input type="email" id="email" placeholder="avocat@cabinet.com" required />
+          <input 
+            type="email" 
+            id="email" 
+            name="email"
+            [(ngModel)]="email"
+            placeholder="avocat@cabinet.com" 
+            required 
+          />
         </div>
       </div>
 
@@ -21,7 +28,14 @@
         <label for="password">Mot de passe</label>
         <div class="input-wrapper">
           <i class="fas fa-lock input-icon"></i>
-          <input type="password" id="password" placeholder="••••••••" required />
+          <input 
+            type="password" 
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="••••••••" 
+            required 
+          />
         </div>
       </div>
 
@@ -29,15 +43,27 @@
         <label class="remember-me">
           <input type="checkbox" /> Se souvenir de moi
         </label>
-        <a routerLink="/auth/forgot-password" class="forgot-link">Mot de passe oublié ?</a>
+        <a routerLink="/forgot-password" class="forgot-link">
+          Mot de passe oublié ?
+        </a>
       </div>
 
-      <button type="submit" class="btn btn-submit">Se Connecter</button>
+      <!-- MESSAGE ERREUR -->
+      <p class="error-message" *ngIf="message">{{ message }}</p>
+
+      <!-- LOADING -->
+      <button type="submit" class="btn btn-submit" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Se Connecter</span>
+        <span *ngIf="isLoading">Connexion...</span>
+      </button>
       
     </form>
 
     <div class="auth-footer">
-      <p>Pas encore de compte ? <a routerLink="/register" class="register-link">Inscrivez-vous</a></p>
+      <p>
+        Pas encore de compte ? 
+        <a routerLink="/register" class="register-link">Inscrivez-vous</a>
+      </p>
       <a routerLink="/" class="back-link">
         <i class="fas fa-arrow-left"></i> Retour à l'accueil
       </a>
