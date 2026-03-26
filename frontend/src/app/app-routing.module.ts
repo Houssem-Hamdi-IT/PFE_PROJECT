@@ -1,43 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
+import { HomeComponent } from './features/home/home.component';
+import { LoginComponent } from './features/auth/pages/login/login.component';
+import { RegisterComponent } from './features/auth/pages/register/register.component';
+import { ForgotPasswordComponent } from './features/auth/pages/forgot-password/forgot-password.component';
+import { AvocatInterfaceComponent } from './avocat-interface/avocat-interface.component';
+import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
+import { ConsultantJuridiqueInterfaceComponent } from './consultant-juridique-interface/consultant-juridique-interface.component';
 const routes: Routes = [
-  {
-    path: '',
-    loadChildren: () =>
-      import('./features/home/home.module').then(m => m.HomeModule)
-  },
-  {
-    path: 'auth',
-    loadChildren: () =>
-      import('./features/auth/auth.module').then(m => m.AuthModule)
-  },
-   
-{
-    path: 'login', // <-- The path is just 'login', not 'auth/login'
-    loadChildren: () =>
-      import('./features/auth/pages/login/login.module').then(m => m.LoginModule)
-  },
-  {
-    path: 'register',
-    loadChildren: () =>
-      import('./features/auth/pages/register/register.module').then(m => m.RegisterModule)
-  },
-  {
-    path: 'dashboard',
-    loadChildren: () =>
-      import('./features/dashboard/dashboard.module').then(m => m.DashboardModule)
-  },
-  {
-    path: 'users',
-    loadChildren: () =>
-      import('./features/users/users.module').then(m => m.UsersModule)
-  },
-  {
-    path: '**',
-    redirectTo: '',
-    pathMatch: 'full'
-  }
+  { path: '', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  {path: 'avocat-interface', component:AvocatInterfaceComponent},
+  {path: 'consultant-jiridique-interface',component:ConsultantJuridiqueInterfaceComponent},
+  {path: 'admin-dashboard',component:AdminDashboardComponent},
+
+
+  { path: '**', redirectTo: '', pathMatch: 'full' }
 ];
 
 @NgModule({
@@ -45,4 +25,3 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
-
