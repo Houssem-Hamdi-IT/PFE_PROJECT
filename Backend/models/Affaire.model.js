@@ -6,6 +6,8 @@ const affaireSchema = new mongoose.Schema({
 
   avocat:    { type: mongoose.Schema.Types.ObjectId, ref: 'Avocat',    default: null },
   tribunal:  { type: mongoose.Schema.Types.ObjectId, ref: 'Tribunal',  default: null },
+  saisies:      [{ type: mongoose.Schema.Types.ObjectId, ref: 'Saisie'      }],
+  consignations:[{ type: mongoose.Schema.Types.ObjectId, ref: 'Consignation'}],
 
   dateConvocation:    { type: Date, default: null },
   degreJuridique: {

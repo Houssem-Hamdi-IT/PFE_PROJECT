@@ -1,0 +1,86 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+
+  background: rgba(30, 20, 10, 0.85);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 2px solid #d4a373;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f1c27d;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo span {
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* RIGHT SIDE */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ICON BUTTONS */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: #f1c27d;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.icon-btn:hover {
+  background: rgba(241, 194, 125, 0.2);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: linear-gradient(135deg, #d4a373, #b08968);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #b08968, #d4a373);
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .logout-btn span {
+    display: none;
+  }
+}

@@ -1,1 +1,110 @@
-<p>consultant-juridique-interface works!</p>
+<div class="dashboard-container">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="navbar-logo">⚖️ <span>MBM</span></div>
+    </div>
+    <div class="navbar-right">
+      <div class="chatbot-link" (click)="toggleChatbot()" style="cursor:pointer;">
+        <img src="assets/chatbot.png" alt="Chatbot IA" class="chatbot-icon" />
+        <span>Juridique-IA</span>
+      </div>
+      <span class="user-name">{{ user.nom }} {{ user.prenom }}</span>
+      <img [src]="user.imageprofile || 'assets/images/user-profile.jpg'" alt="Profil" class="profile-img"/>
+      <button class="logout-btn" (click)="logout()" aria-label="Déconnexion">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- CHATBOT -->
+  <div *ngIf="isChatbotVisible" class="chatbot-container">
+    <app-chatbot-juridique></app-chatbot-juridique>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrapper">
+
+    <!-- SIDEBAR PRO -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <img class="user-image" [src]="user.imageprofile || 'assets/images/user-profile.jpg'" alt="Profil">
+          <div class="user-details">
+            <span class="user-name">{{ user.nom }} {{ user.prenom }}</span>
+            <span class="user-role">Administrateur</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="menu">
+        <li><i class="icon">👤</i> <a [routerLink]="['/profile']">Profil</a></li>
+
+        <li class="menu-title">Affaires</li>
+        <li><i class="icon">➕</i> <a href="#" (click)="openAddAffaireModal(); $event.preventDefault()">Ajouter affaire</a></li>
+        <li><i class="icon">📤</i> <a [routerLink]="['../list-affaires']">Affecter avocat</a></li>
+        <li><i class="icon">⚖️</i> <a [routerLink]="['/affaire-jugement']">Affecter jugement</a></li>
+        <li><i class="icon">💰</i> <a [routerLink]="['/consignation-affaire']">Affecter consignation</a></li>
+        <li><i class="icon">🏛️</i> <a [routerLink]="['/recherche-affaire']">Affecter tribunal</a></li>
+        <li><i class="icon">⚖️</i> <a [routerLink]="['/saisie-affaire']">Affecter saisie</a></li>
+
+        <li class="menu-title">Contrats</li>
+        <li><i class="icon">📄</i> <a [routerLink]="['/contrat']">Créer contrat</a></li>
+        <li class="menu-title">Dossiers & Avocats</li>
+        <li><i class="icon">👨‍⚖️</i> <a [routerLink]="['/avocats']">Avocats</a></li>
+        <li><i class="icon">📁</i> <a [routerLink]="['/dossiers']">Dossiers</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- CARDS PROFESSIONNELLES -->
+      <div class="cards-container">
+       
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Jugements récents</h3>
+            <span class="card-icon">⚖️</span>
+          </div>
+          <div class="card-body">
+            <p>5 jugements ajoutés cette semaine.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Experts disponibles</h3>
+            <span class="card-icon">🧑‍🔬</span>
+          </div>
+          <div class="card-body">
+            <p>3 experts prêts à intervenir.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Contrats créés</h3>
+            <span class="card-icon">📄</span>
+          </div>
+          <div class="card-body">
+            <p>8 contrats générés ce mois-ci.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPOSANT INFO JURIDIQUE -->
+      <app-info-juredique></app-info-juredique>
+
+    </main>
+
+    <app-add-affaire *ngIf="isAddAffaireModal" (close)="closeAddAffaireModal()"></app-add-affaire>
+
+  </div>
+</div>

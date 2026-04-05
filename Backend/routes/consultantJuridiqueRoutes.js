@@ -4,6 +4,6 @@ const consultantJuridiqueController = require('../controllers/consultantJuridiqu
 const uploadImage = require('../middleware/multer');
 
 //Route pour l'inscription d'un npuveau consultant juridique.
-router.post('/register', uploadImage.single('imageProfile'), consultantJuridiqueController.registreConsultantJuridique);
+router.post('/register_PersonelJuredique', uploadImage.single('imageprofile'), consultantJuridiqueController.registreConsultantJuridique);
 
 module.exports = router;

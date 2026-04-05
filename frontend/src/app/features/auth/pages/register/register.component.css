@@ -1,170 +1,112 @@
-/* Full page background matching your main theme */
+/* Conserver l’arrière-plan gradient original */
 .auth-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(180deg, var(--bg-dark) 0%, #F4EFEA 100%);
-  padding: 2rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 2rem;
 }
 
-/* The Inscription Card */
+/* Card centrale contenant tout */
 .auth-card {
   background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px); 
-  width: 100%;
-  max-width: 450px;
-  padding: 2.5rem;
-  border-radius: 20px; 
+  -webkit-backdrop-filter: blur(16px);
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
   border: 3px solid #E38B2C;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), inset 0 0 0 1px #E38B2C; 
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), inset 0 0 0 1px #E38B2C;
+  max-width: 750px;
+  width: 100%;
+  text-align: center;
 }
 
-/* Header Text & Logo */
+/* Header */
 .auth-header {
-  text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .auth-logo {
-  width: 300px;
+  width: 200px;
   margin-bottom: 1rem;
 }
 
 .auth-header h2 {
   color: var(--text-grey);
-  font-size: 1.8rem;
-  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
 }
 
 .auth-header p {
   color: #7a7a7a;
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-/* Form Styles */
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-group label {
-  display: block;
-  color: var(--text-grey);
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.input-wrapper {
-  position: relative;
-}
-
-.input-icon {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #a0a0a0;
   font-size: 1rem;
 }
 
-.input-wrapper input {
-  width: 100%;
-  padding: 12px 15px 12px 45px; 
-  border: 1px solid #dcdcdc;
-  border-radius: 12px;
+/* Container des cards côte à côte */
+.auth-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap; /* responsive sur mobile */
+}
+
+/* Style général des cards */
+.role-card {
+  flex: 1 1 250px; /* largeur minimum 250px, s’adapte */
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 120px;
+  border-radius: 16px;
   background: #ffffff;
-  font-size: 0.95rem;
-  color: var(--text-grey);
-  transition: border-color var(--transition), box-shadow var(--transition);
-  box-sizing: border-box;
-}
-
-/* Orange glow when typing */
-.input-wrapper input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(211, 112, 30, 0.15);
-}
-
-.input-wrapper input:focus + .input-icon {
-  color: var(--primary);
-}
-
-/* Options (CGU Checkbox) */
-.auth-options {
-  display: flex;
-  align-items: center;
-  margin-bottom: 2rem;
-  font-size: 0.85rem;
-}
-
-.remember-me {
-  color: var(--text-grey);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.remember-me input[type="checkbox"] {
-  accent-color: var(--primary);
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-
-.terms-label {
-  font-size: 0.85rem;
-}
-
-.forgot-link {
-  color: var(--primary);
+  border: 2px solid #E38B2C;
   text-decoration: none;
-  font-weight: 500;
-  transition: color var(--transition);
-}
-
-.forgot-link:hover {
-  color: var(--primary-dark);
-  text-decoration: underline;
-}
-
-/* Main Submit Button */
-.btn-submit {
-  width: 100%;
-  padding: 14px;
-  font-size: 1rem;
-  background: linear-gradient(135deg, #C66A1C, #E38B2C);
-  color: #000000;
-  border: none;
-  border-radius: 20px;
+  font-size: 1.2rem;
   font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(211, 112, 30, 0.25);
-  transition: transform var(--transition), box-shadow var(--transition);
+  color: #000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(211, 112, 30, 0.4);
+/* Icon à gauche du texte */
+.role-card .role-icon {
+  font-size: 1.8rem;
+  color: #E38B2C;
 }
 
-/* Footer Links */
+/* Hover effect pro */
+.role-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  border-color: #C66A1C;
+}
+
+/* Couleurs spécifiques par rôle */
+.avocat-card {
+  background: linear-gradient(135deg, #fce5d8, #f0b06d);
+}
+
+.consultant-card {
+  background: linear-gradient(135deg, #d8eafc, #6fa8dc);
+}
+
+/* Footer links */
 .auth-footer {
-  margin-top: 2rem;
-  text-align: center;
   border-top: 1px solid #eaeaea;
   padding-top: 1.5rem;
+  font-size: 0.95rem;
 }
 
 .auth-footer p {
+  margin-bottom: 0.8rem;
   color: #7a7a7a;
-  font-size: 0.9rem;
-  margin: 0 0 1rem;
 }
 
 .register-link {
@@ -182,9 +124,8 @@
   align-items: center;
   gap: 8px;
   color: #a0a0a0;
-  font-size: 0.85rem;
   text-decoration: none;
-  transition: color var(--transition);
+  transition: color 0.3s;
 }
 
 .back-link:hover {

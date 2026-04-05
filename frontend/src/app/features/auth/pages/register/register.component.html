@@ -1,55 +1,23 @@
 <div class="auth-page">
   <div class="auth-card">
-    
+
     <div class="auth-header">
       <img src="/assets/logo.png" alt="MBM Logo" class="auth-logo" />
       <h2>Inscription</h2>
       <p>Rejoignez la plateforme MBM</p>
     </div>
 
-    <form class="auth-form">
-      
-      <div class="form-group">
-        <label for="fullname">Nom Complet</label>
-        <div class="input-wrapper">
-          <i class="fas fa-user input-icon"></i>
-          <input type="text" id="fullname" placeholder="zid othmen " required />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Adresse Email</label>
-        <div class="input-wrapper">
-          <i class="fas fa-envelope input-icon"></i>
-          <input type="email" id="email" placeholder="AVOCAT@mbm.com" required />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="password">Mot de passe</label>
-        <div class="input-wrapper">
-          <i class="fas fa-lock input-icon"></i>
-          <input type="password" id="password" placeholder="••••••••" required />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="confirm-password">Confirmer le mot de passe</label>
-        <div class="input-wrapper">
-          <i class="fas fa-lock input-icon"></i>
-          <input type="password" id="confirm-password" placeholder="••••••••" required />
-        </div>
-      </div>
-
-      <div class="auth-options">
-        <label class="remember-me terms-label">
-          <input type="checkbox" required /> J'accepte les <a href="#" class="forgot-link">Conditions d'Utilisation</a>
-        </label>
-      </div>
-
-      <button type="submit" class="btn btn-submit">S'inscrire</button>
-      
-    </form>
+    <!-- Container des deux cards côte à côte -->
+    <div class="auth-links">
+      <a href="/register-avocat" class="role-card avocat-card">
+        <i class="fas fa-gavel role-icon"></i>
+        <span>Avocat</span>
+      </a>
+      <a href="/register-consultant" class="role-card consultant-card">
+        <i class="fas fa-user-tie role-icon"></i>
+        <span>Consultant Juridique</span>
+      </a>
+    </div>
 
     <div class="auth-footer">
       <p>Vous avez déjà un compte ? <a routerLink="/login" class="register-link">Connectez-vous</a></p>

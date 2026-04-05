@@ -1,0 +1,131 @@
+<div class="form-container">
+  <h2>Avocat</h2>
+  <p class="form-subtitle">Veuillez remplir les informations suivantes</p>
+
+  <form (ngSubmit)="onSubmit()" #avocatForm="ngForm" class="pro-form">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nom">Nom *</label>
+        <input id="nom" name="nom" [(ngModel)]="avocat.nom" #nom="ngModel" required />
+        <div *ngIf="nom.invalid && (nom.dirty || nom.touched)" class="error-message">
+          Le nom est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom *</label>
+        <input id="prenom" name="prenom" [(ngModel)]="avocat.prenom" #prenom="ngModel" required />
+        <div *ngIf="prenom.invalid && (prenom.dirty || prenom.touched)" class="error-message">
+          Le prénom est requis.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input id="email" name="email" [(ngModel)]="avocat.email" #email="ngModel" type="email" required />
+        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-message">
+          L'email est requis et doit être valide.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe *</label>
+        <input id="password" name="password" [(ngModel)]="avocat.password" #password="ngModel" type="password" required minlength="8" />
+        <small class="password-hint">Minimum 8 caractères, majuscule, chiffre et caractère spécial</small>
+        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error-message">
+          Le mot de passe est requis.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Téléphone *</label>
+        <input id="phone" name="phone" [(ngModel)]="avocat.phone" #phone="ngModel" type="tel" required />
+        <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error-message">
+          Le numéro de téléphone est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="imageprofile">Image de profil *</label>
+        <input id="imageprofile" name="imageprofile" type="file" (change)="onFileSelected($event)" required />
+        <div *ngIf="!avocat.imageprofile && (avocatForm.dirty || avocatForm.touched)" class="error-message">
+          Veuillez sélectionner une image de profil.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="adresse">Adresse *</label>
+        <input id="adresse" name="adresse" [(ngModel)]="avocat.adresse" #adresse="ngModel" required />
+        <div *ngIf="adresse.invalid && (adresse.dirty || adresse.touched)" class="error-message">
+          L'adresse est requise.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="region">Région *</label>
+        <select id="region" name="region" [(ngModel)]="avocat.region" #region="ngModel" required>
+          <option value="" disabled selected>Choisissez une région</option>
+          <option value="Tunis">Tunis</option>
+          <option value="Ariana">Ariana</option>
+          <option value="Ben Arous">Ben Arous</option>
+          <option value="Manouba">Manouba</option>
+          <option value="Sfax">Sfax</option>
+          <option value="Sousse">Sousse</option>
+          <option value="Gabes">Gabes</option>
+          <option value="Gafsa">Gafsa</option>
+          <option value="Jendouba">Jendouba</option>          
+          <option value="Kairouan">Kairouan</option>
+          <option value="Kasserine">Kasserine</option>
+          <option value="Kebili">Kebili</option>
+          <option value="Kef">Kef</option>
+          <option value="Mahdia">Mahdia</option>
+          <option value="Mednine">Mednine</option>
+          <option value="Monastir">Monastir</option>
+          <option value="Nabeul">Nabeul</option>
+          <option value="Sidi Bouzid">Sidi Bouzid</option>
+          <option value="Siliana">Siliana</option>
+          <option value="Tataouine">Tataouine</option>
+          <option value="Tozeur">Tozeur</option>
+          <option value="Zaghouan">Zaghouan</option>
+          <option value="Beja">Beja</option>
+          <option value="Bizerte">Bizert</option>
+        </select>
+        <div *ngIf="region.invalid && (region.dirty || region.touched)" class="error-message">
+          La région est requise.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="honoraires">Honoraires *</label>
+        <input id="honoraires" name="honoraires" [(ngModel)]="avocat.honoraires" #honoraires="ngModel" type="number" required />
+        <div *ngIf="honoraires.invalid && (honoraires.dirty || honoraires.touched)" class="error-message">
+          Les honoraires sont requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="degreJuridiction">Degré de juridiction *</label>
+        <select id="degreJuridiction" name="degreJuridiction" [(ngModel)]="avocat.degreJuridiction" #degreJuridiction="ngModel" required>
+          <option value="" disabled selected>Choisissez un degré</option>
+          <option value="Première Instance">Première instance</option>
+          <option value="Appel">Cour d’appel</option>
+          <option value="Cassation">Cour de cassation</option>
+        </select>
+        <div *ngIf="degreJuridiction.invalid && (degreJuridiction.dirty || degreJuridiction.touched)" class="error-message">
+          Veuillez sélectionner un degré de juridiction.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <button type="submit" class="submit-btn" [disabled]="avocatForm.invalid">S'inscrire →</button>
+    </div>
+
+  </form>
+
+  <p style="color: red">{{ message }}</p>
+</div>

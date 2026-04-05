@@ -6,13 +6,13 @@ const authenticateToken=require('../middleware/auth');
 
 
 
-router.post('/add_Affaire', affaireController.addAffaire);
-router.post('/assign_avocat',authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.assignAvocatToAffaire);
-router.get('/allAffaires',authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.getAllAffaires);
-router.get('/avocats-eligibles/:affaireId', authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.getAvocatsEligibles);
-router.post('/assign-tribunal',authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.assignTribunalToAffaire);
-router.get('/rechercheAffaire/:numeroAffaire',authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.searchAffaire);
-router.get('/compatibles/:affaireId',authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.getTribunauxCompatible);
+router.post('/add_Affaire',authenticateToken, affaireController.addAffaire);
+router.post('/assign_avocat',authenticateToken,roleMiddleware('Consultant'),affaireController.assignAvocatToAffaire);
+router.get('/allAffaires',authenticateToken,roleMiddleware('Consultant'),affaireController.getAllAffaires);
+router.get('/avocats-eligibles/:affaireId', authenticateToken,roleMiddleware('Consultant'),affaireController.getAvocatsEligibles);
+router.post('/assign-tribunal',authenticateToken,roleMiddleware('Consultant'),affaireController.assignTribunalToAffaire);
+router.get('/rechercheAffaire/:numeroAffaire',authenticateToken,roleMiddleware('Consultant'),affaireController.searchAffaire);
+router.get('/compatibles/:affaireId',authenticateToken,roleMiddleware('Consultant'),affaireController.getTribunauxCompatible);
 module.exports = router;
 
 

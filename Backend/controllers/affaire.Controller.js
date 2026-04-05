@@ -1,11 +1,11 @@
 // controllers/affaire.Controller.js
 const mongoose = require('mongoose');
-const Affaire = require('../models/affaire.model');
+const Affaire = require('../models/Affaire.model');
 const User = require('../models/user.model');
 const Avocat = require('../models/avocat.model');
 const ConsultantJuridique = require('../models/consultantJuridique.model');
 const Tribunal=require('../models/tribunal.model');
-const Contrat=require('../models/contrat.model');
+const Contrat=require('../models/Contrat.model');
 const { v4: uuidv4 } = require('uuid');
 
 const affaireController = {};
@@ -133,7 +133,7 @@ affaireController.getAllAffaires = async (req, res) => {
       })
       
       .populate({
-        path: 'demandeur',
+        path: 'consultantJuridique',
         select: 'utilisateur -_id',
         populate: { path: 'utilisateur', select: 'nom prenom -_id' }
       })

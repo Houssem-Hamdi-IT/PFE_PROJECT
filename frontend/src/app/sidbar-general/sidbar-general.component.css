@@ -1,0 +1,134 @@
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  background: linear-gradient(180deg, #1a120b, #0f0a06);
+  border-right: 2px solid #d4a373;
+
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  box-shadow: 5px 0 25px rgba(0,0,0,0.6);
+}
+
+/* USER INFO */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 12px;
+
+  background: rgba(212, 163, 115, 0.08);
+  border: 1px solid rgba(212, 163, 115, 0.2);
+}
+
+.user-image {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d4a373;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  color: #fff;
+  font-weight: 600;
+}
+
+.user-role {
+  color: #d4a373;
+  font-size: 12px;
+}
+
+/* SEARCH */
+.search-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(212,163,115,0.2);
+}
+
+.search-container i {
+  color: #d4a373;
+  margin-right: 8px;
+}
+
+.search-container input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  width: 100%;
+}
+
+/* MENU */
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 15px;
+  border-radius: 10px;
+
+  color: #ccc;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+/* ICON */
+.menu li i {
+  color: #d4a373;
+  font-size: 16px;
+}
+
+/* HOVER */
+.menu li:hover {
+  background: rgba(212,163,115,0.15);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+/* ACTIVE */
+.menu li.active {
+  background: linear-gradient(135deg, #d4a373, #b08968);
+  color: #fff;
+}
+
+.menu li.active i {
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+  }
+
+  .user-details,
+  .menu li span {
+    display: none;
+  }
+}.sidebar {
+  top: 60px;   /* 🔥 tu peux ajuster (5px, 15px...) */
+  height: calc(100vh - 10px);
+}

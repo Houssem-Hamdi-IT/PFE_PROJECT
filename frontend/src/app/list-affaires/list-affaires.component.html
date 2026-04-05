@@ -1,0 +1,138 @@
+<div class="affaires-container">
+  <h2>Liste des Affaires</h2>
+
+  <!-- Chargement et erreurs -->
+  <div *ngIf="loading" class="loading-state">Chargement en cours...</div>
+  <div *ngIf="errorMsg" class="error-state">{{ errorMsg }}</div>
+
+  <!-- Liste des affaires -->
+  <div *ngIf="!loading && !errorMsg" class="affaires-list">
+    <div *ngFor="let a of affaires" class="affaire-card">
+      <!-- En-tête de la carte -->
+      <div class="affaire-header">
+        <h3>Affaire n°{{ a.numeroAffaire }}</h3>
+        <span class="degre-badge" [ngClass]="'degre-' + a.degreJuridique.toLowerCase()">
+          {{ a.degreJuridique }}
+        </span>
+      </div>
+
+      <!-- Corps de la carte -->
+      <div class="affaire-body">
+        <div class="affaire-section">
+          <strong>Objet :</strong>
+          <p>{{ a.objet || 'Non spécifié' }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Client :</strong>
+          <p>{{ a.typeClient }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Convocation :</strong>
+          <p>{{ a.dateConvocation | date:'shortDate' }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Clôture :</strong>
+          <p>{{ a.dateCloture ? (a.dateCloture | date:'shortDate') : 'En cours' }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Réception :</strong>
+          <p>{{ a.clotureApresReception ? 'Oui' : 'Non' }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Réclamation :</strong>
+          <p>{{ a.reclamation?.type || '—' }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Numéro(s) saisie :</strong>
+          <p>
+            <span *ngFor="let s of a.saisies; let last = last">
+              {{ s.numeroSaisie }}<span *ngIf="!last">, </span>
+            </span>
+            <span *ngIf="!a.saisies || a.saisies.length === 0">—</span>
+          </p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Avocat :</strong>
+          <p>{{ a.avocat?.nom || '—' }} {{ a.avocat?.prenom || '' }}</p>
+        </div>
+
+        <div class="affaire-section">
+          <strong>Tribunal :</strong>
+          <p>{{ a.tribunal?.nom || '—' }}</p>
+        </div>
+
+        <div class="consignation-section">
+          <h4>Consignation</h4>
+          <div class="consignation-grid">
+            <div class="consignation-item">
+              <label>Montant</label>
+              <p class="highlight">{{ a.consignment?.montant || '—' }} TND</p>
+            </div>
+            <div class="consignation-item">
+              <label>Date Consignation</label>
+              <p class="highlight">
+                {{ a.consignment?.dateConsignation ? (a.consignment.dateConsignation | date:'shortDate') : 'En cours' }}
+              </p>
+            </div>
+            <div class="consignation-item">
+              <label>Date Récupération</label>
+              <p class="highlight">
+                {{ a.consignment?.dateRecuperation ? (a.consignment.dateRecuperation | date:'shortDate') : 'En cours' }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="affaire-section remarks">
+          <strong>Remarques :</strong>
+          <p>{{ a.remarques || 'Aucune remarque' }}</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="affaire-actions">
+        <button class="action-btn edit" (click)="onEdit(a._id)">
+          <i class="fas fa-pen"></i> Modifier
+        </button>
+        <button class="action-btn delete" (click)="onDelete(a._id)">
+          <i class="fas fa-trash-alt"></i> Supprimer
+        </button>
+        <button class="action-btn assign" (click)="onAssign(a._id)">
+          <i class="fas fa-user-check"></i> Assigner
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal assignation -->
+  <div class="modal-overlay" *ngIf="showModal"></div>
+  <div *ngIf="showModal" class="avocat-modal">
+    <div class="modal-content">
+      <h3>Avocats Éligibles</h3>
+      <div *ngIf="modalError" class="modal-error">{{ modalError }}</div>
+      <div *ngIf="modalLoading" class="modal-loading">Chargement des avocats...</div>
+
+      <div *ngIf="!modalLoading" class="avocat-list">
+        <div *ngFor="let avocat of avocatsEligibles" class="avocat-item">
+          <div class="avocat-info">
+            <span class="avocat-name">{{ avocat.utilisateur.nom }} {{ avocat.utilisateur.prenom }}</span>
+            <span class="avocat-degre">{{ avocat.degreJuridiction }}</span>
+          </div>
+          <button class="assign-btn" (click)="assignerAvocat(avocat.utilisateur._id)">
+            <i class="fas fa-user-plus"></i> Assigner
+          </button>
+        </div>
+      </div>
+      <button class="modal-close-btn" (click)="fermerModal()">
+        <i class="fas fa-times"></i> Fermer
+      </button>
+    </div>
+  </div>
+</div>

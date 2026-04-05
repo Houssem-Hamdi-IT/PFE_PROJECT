@@ -1,0 +1,118 @@
+<div class="form-container">
+  <h2>Personel Juridique</h2>
+  <p class="form-subtitle">Veuillez remplir les informations suivantes</p>
+
+  <form (ngSubmit)="onSubmit()" #demandeurForm="ngForm" class="pro-form">
+
+    <!-- Ligne 1: Nom et Prénom -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nom">Nom *</label>
+        <input id="nom" name="nom" [(ngModel)]="consultantJuridique.nom" #nom="ngModel" required />
+        <div *ngIf="nom.invalid && (nom.dirty || nom.touched)" class="error-message">
+          Le nom est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom *</label>
+        <input id="prenom" name="prenom" [(ngModel)]="consultantJuridique.prenom" #prenom="ngModel" required />
+        <div *ngIf="prenom.invalid && (prenom.dirty || prenom.touched)" class="error-message">
+          Le prénom est requis.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ligne 2: Email et Password -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input id="email" name="email" [(ngModel)]="consultantJuridique.email" #email="ngModel" type="email" required />
+        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-message">
+          L'email est requis et doit être valide.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe *</label>
+        <input id="password" name="password" [(ngModel)]="consultantJuridique.password" #password="ngModel" type="password" required minlength="8" />
+        <small class="password-hint">Minimum 8 caractères, majuscule, chiffre et caractère spécial</small>
+        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error-message">
+          Le mot de passe est requis et doit comporter au moins 8 caractères.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ligne 3: Téléphone et CIN -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Téléphone *</label>
+        <input id="phone" name="phone" [(ngModel)]="consultantJuridique.phone" #phone="ngModel" type="tel" required />
+        <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error-message">
+          Le numéro de téléphone est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cin">CIN *</label>
+        <input id="cin" name="cin" [(ngModel)]="consultantJuridique.cin" #cin="ngModel" required />
+        <div *ngIf="cin.invalid && (cin.dirty || cin.touched)" class="error-message">
+          Le CIN est requis.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ligne 4: Matricule et Fiche Carrière -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="matricule">Matricule *</label>
+        <input id="matricule" name="matricule" [(ngModel)]="consultantJuridique.matricule" #matricule="ngModel" required />
+        <div *ngIf="matricule.invalid && (matricule.dirty || matricule.touched)" class="error-message">
+          Le matricule est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ficheCarriere">Fiche Carrière *</label>
+        <input id="ficheCarriere" name="ficheCarriere" [(ngModel)]="consultantJuridique.ficheCarriere" #ficheCarriere="ngModel" required />
+        <div *ngIf="ficheCarriere.invalid && (ficheCarriere.dirty || ficheCarriere.touched)" class="error-message">
+          La fiche carrière est requise.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ligne 5: Contrat de Travail et Décisions Promotions -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="contratTravail">Contrat de Travail *</label>
+        <input id="contratTravail" name="contratTravail" [(ngModel)]="consultantJuridique.contratTravail" #contratTravail="ngModel" required />
+        <div *ngIf="contratTravail.invalid && (contratTravail.dirty || contratTravail.touched)" class="error-message">
+          Le contrat de travail est requis.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="decisionsPromotions">Décisions de Promotions *</label>
+        <input id="decisionsPromotions" name="decisionsPromotions" [(ngModel)]="consultantJuridique.decisionsPromotions" #decisionsPromotions="ngModel" required />
+        <div *ngIf="decisionsPromotions.invalid && (decisionsPromotions.dirty || decisionsPromotions.touched)" class="error-message">
+          Les décisions de promotions sont requises.
+        </div>
+      </div>
+    </div>
+
+    <!-- Ligne 6: Image de Profil -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="imageprofile">Image de profil *</label>
+        <input id="imageprofile" name="imageprofile" type="file" (change)="onFileSelected($event)" required />
+        <div *ngIf="!consultantJuridique.imageprofile && (demandeurForm.dirty || demandeurForm.touched)" class="error-message">
+          Veuillez sélectionner une image de profil.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer: Bouton de soumission -->
+    <div class="form-footer">
+      <button type="submit" class="submit-btn" [disabled]="demandeurForm.invalid">S'inscrire →</button>
+    </div>
+
+    <!-- Message d'erreur -->
+    <p style="color: red">{{ message }}</p>
+
+  </form>
+</div>

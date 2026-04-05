@@ -37,15 +37,20 @@ export class LoginComponent {
           }
 
           // Redirection en fonction du rôle
-          const role = response.user.role;
-         if (role === 'Admin') {
-            this.router.navigate(['/admin-dashboard']);
-          } else if (role === 'Avocat') {
-            this.router.navigate(['/avocat-interface']);
-          } else if (role === 'Expert') {
-          } else {
-            this.router.navigate(['/consultant-jiridique-interface']);
-          }
+        const role = response.user.role;
+
+if (role === 'Admin') {
+  this.router.navigate(['/admin-dashboard']);
+} 
+else if (role === 'Avocat') {
+  this.router.navigate(['/avocat-interface']);
+} 
+else if (role === 'Consultant') {
+  this.router.navigate(['/consultant-juridique-interface']); // ✅ AJOUT ICI
+} 
+else {
+  this.router.navigate(['/consultant-juridique-interface']);
+}
         },
         error: (error: HttpErrorResponse) => {
           this.isLoading = false;

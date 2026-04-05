@@ -7,6 +7,8 @@ const roleRoutes=require('./routes/roleRoutes');
 const authRoutes=require('./routes/authRoutes');
 const affaireRoutes = require('./routes/affaireRoutes');
 const contratRoutes = require('./routes/contratRoutes');
+const passwordRoutes=require('./routes/passwordRoutes');
+const userRoutes=require('./routes/userRoutes')
 
 
 
@@ -20,6 +22,8 @@ app.use('/roles',roleRoutes);
 app.use('/auth',authRoutes);
 app.use('/affaire', affaireRoutes);
 app.use('/contrat', contratRoutes);
+app.use('/password',passwordRoutes)
+app.use('/user',userRoutes)
 
 
 

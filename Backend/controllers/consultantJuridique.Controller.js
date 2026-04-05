@@ -12,7 +12,7 @@ consultantJuridiqueController.registreConsultantJuridique = async (req, res) => 
             prenom,
             email,
             password,
-            phoneNumber,
+            phone,
             cin,
             matricule,
             ficheCarriere,
@@ -29,9 +29,9 @@ consultantJuridiqueController.registreConsultantJuridique = async (req, res) => 
         const hashedPassword = await bcryptjs.hash(password, 10);
 
         //Importation de l'image de profil.
-        let imageProfile = '';
+        let imageprofile = '';
         if (req.file){
-            imageProfile = 'http://localhost:3030/uploads/' + req.file.filename;
+            imageprofile = 'http://localhost:3030/uploads/' + req.file.filename;
         }
 
         //Création d'un nouveau utilisateur.
@@ -41,8 +41,8 @@ consultantJuridiqueController.registreConsultantJuridique = async (req, res) => 
                 prenom,
                 email,
                 password: hashedPassword,
-                phoneNumber,
-                imageProfile,
+                phone,
+                imageprofile,
                 isActive: false
             }
         );

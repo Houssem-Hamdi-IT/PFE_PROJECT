@@ -1,0 +1,95 @@
+<div class="full-page-wrapper">
+
+  <!-- Toolbar -->
+  <div class="toolbar form-toolbar">
+    <div class="search-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Rechercher un rôle..."
+        [(ngModel)]="searchQuery"
+        (input)="filterRoles()"
+      />
+    </div>
+  </div>
+
+  <!-- Message -->
+  <p class="message" *ngIf="message">{{ message }}</p>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table class="table styled-table" *ngIf="filteredRoles.length > 0; else noRoles">
+      <thead>
+        <tr>
+          <th>Rôle</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let role of filteredRoles">
+
+          <!-- Nom avec icône -->
+          <td>
+            <span class="role-badge" [ngClass]="role.nom.toLowerCase()">
+
+              <i *ngIf="role.nom === 'Admin'" class="fas fa-user-shield"></i>
+              <i *ngIf="role.nom === 'Avocat'" class="fas fa-gavel"></i>
+              <i *ngIf="role.nom === 'Consultant'" class="fas fa-user"></i>
+
+              {{ role.nom }}
+            </span>
+          </td>
+
+          <td>{{ role.description }}</td>
+
+          <!-- Actions -->
+          <td class="actions">
+            <button class="btn btn-primary" (click)="onEdit(role)">
+              <i class="fa fa-pencil-alt"></i>
+            </button>
+
+            <button class="btn btn-danger" (click)="onDelete(role._id)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noRoles>
+      <div class="no-users">Aucun rôle trouvé.</div>
+    </ng-template>
+  </div>
+
+  <!-- Modal -->
+  <div *ngIf="isPopupOpen" class="modal-overlay">
+    <div class="modal-content form-container">
+
+      <h2>Modifier le rôle</h2>
+
+      <form (ngSubmit)="updateRole()">
+
+        <label>Nom du rôle</label>
+        <input [(ngModel)]="selectedRole.nom" name="nom" required class="form-control" />
+
+        <label>Description</label>
+        <textarea [(ngModel)]="selectedRole.description" name="description" required class="form-control"></textarea>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-success">
+            Enregistrer
+          </button>
+
+          <button type="button" class="btn btn-secondary" (click)="closePopup()">
+            Annuler
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>

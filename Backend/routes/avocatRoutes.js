@@ -3,7 +3,10 @@ const router = express.Router();
 const avocatController = require('../controllers/avocat.Controller');
 const uploadImage = require('../middleware/multer');
 
-//Route pour l'inscription d'un nouveau avocat.
-router.post('/register', uploadImage.single('imageProfile'), avocatController.registreAvocat);
+// ⚠️ NOM EXACT DU CHAMP: imageProfile
+router.post('/register-avocat', uploadImage.single('imageprofile'), avocatController.registreAvocat);
+
+// Récupérer tous les avocats
+router.get('/Avocats', avocatController.getAllAvocatSorted);
 
 module.exports = router;
