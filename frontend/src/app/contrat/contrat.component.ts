@@ -19,9 +19,9 @@ export class ContratComponent implements OnInit {
     this.contratForm = this.fb.group({
       avocatNom: ['', Validators.required],
       avocatPrenom: ['', Validators.required],
-      demandeurNom: ['', Validators.required],
-      demandeurPrenom: ['', Validators.required],
-      numeroAffaire: [[], Validators.required],
+      consultantJuridiqueNom: ['', Validators.required],    // Remplacé ici
+      consultantJuridiquePrenom: ['', Validators.required], // Remplacé ici
+      numeroAffaire: ['', Validators.required],
       objet: ['', Validators.required],
       montant: ['', Validators.required],
       direction: [''],
@@ -30,7 +30,7 @@ export class ContratComponent implements OnInit {
       duree: [''],
       dateFin: [''],
       datePreavis: [''],
-      etat: ['en attente'] 
+      etat: ['en attente']
     });
   }
 
@@ -38,6 +38,7 @@ export class ContratComponent implements OnInit {
   }
 
   onSubmit(): void {
+    console.log('Données envoyées au backend :', this.contratForm.value);
     if (this.contratForm.valid) {
       this.contratService.createContrat(this.contratForm.value).subscribe(
         (response) => {
@@ -60,9 +61,36 @@ export class ContratComponent implements OnInit {
   getPdfUrl(): string {
     // Vérification pour éviter l'erreur si pdfUrl est undefined
     if (this.pdfUrl) {
-      return `http://localhost:7501/pdfs/${this.pdfUrl}`;
+      return `http://localhost:3030/pdfs/${this.pdfUrl}`;
     } else {
       return ''; // Retourne une chaîne vide si pdfUrl n'est pas défini
     }
   }
+
+  telecharger(fileName: string) {
+  if (!fileName) {
+    alert("Aucun fichier associé à ce contrat.");
+    return;
+  }
+
+  this.contratService.downloadContratPdf(fileName).subscribe({
+    next: (blob: Blob) => {
+      // Création d'un lien temporaire dans le navigateur
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName; // Le nom sous lequel le fichier sera enregistré
+      document.body.appendChild(a);
+      a.click();
+      
+      // Nettoyage après le téléchargement
+      window.URL.revokeObjectURL(url);
+      a.remove();
+    },
+    error: (err) => {
+      console.error(err);
+      alert("Erreur lors du téléchargement du fichier.");
+    }
+  });
+}
 }

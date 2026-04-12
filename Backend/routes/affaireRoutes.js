@@ -8,7 +8,7 @@ const authenticateToken=require('../middleware/auth');
 
 router.post('/add_Affaire',authenticateToken, affaireController.addAffaire);
 router.post('/assign_avocat',authenticateToken,roleMiddleware('Consultant'),affaireController.assignAvocatToAffaire);
-router.get('/allAffaires',authenticateToken,roleMiddleware('Consultant'),affaireController.getAllAffaires);
+router.get('/allAffaires',authenticateToken,roleMiddleware('Consultant Juridique'),affaireController.getAllAffaires);
 router.get('/avocats-eligibles/:affaireId', authenticateToken,roleMiddleware('Consultant'),affaireController.getAvocatsEligibles);
 router.post('/assign-tribunal',authenticateToken,roleMiddleware('Consultant'),affaireController.assignTribunalToAffaire);
 router.get('/rechercheAffaire/:numeroAffaire',authenticateToken,roleMiddleware('Consultant'),affaireController.searchAffaire);

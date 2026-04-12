@@ -71,4 +71,20 @@ getNotifications(): Observable<any[]> {
     );
 }
 
+downloadContratPdf(fileName: string): Observable<Blob> {
+  const headers = this.getAuthHeaders();
+  
+  // L'URL pointe vers la route de téléchargement du backend
+  // On précise responseType: 'blob' pour que Angular traite le flux comme un fichier
+  return this.http.get(`${this.apiUrl}/download/${fileName}`, {
+    headers,
+    responseType: 'blob' 
+  }).pipe(
+    catchError(error => {
+      console.error('Erreur lors du téléchargement du PDF:', error);
+      return throwError(() => new Error('Impossible de télécharger le PDF.'));
+    })
+  );
+}
+
 }

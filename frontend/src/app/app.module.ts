@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms'; 
 import { RouterModule } from '@angular/router';   // <-- ajouté
 import { AppRoutingModule } from './app-routing.module';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './features/home/home.component';
@@ -27,6 +27,9 @@ import { ConsultantJuridiqueInterfaceComponent } from './consultant-juridique-in
 import { ListeRolesComponent } from './liste-roles/liste-roles.component';
 import { ListAffairesComponent } from './list-affaires/list-affaires.component';
 import { ContratComponent } from './contrat/contrat.component';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { withInterceptors } from '@angular/common/http';
+import { AuthService } from './core/services/auth.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -60,7 +63,14 @@ import { ContratComponent } from './contrat/contrat.component';
   HttpClientModule,
   RouterModule    // <-- impératif pour routerLink
   ],
-  providers: [],
+  providers: [
+    provideHttpClient(
+      withInterceptors([
+        authInterceptor
+      ])
+    )
+    , AuthService
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

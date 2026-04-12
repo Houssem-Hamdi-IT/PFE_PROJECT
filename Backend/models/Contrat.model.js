@@ -14,7 +14,12 @@ const contratSchema = new mongoose.Schema({
   consultantJuridique: { type: mongoose.Schema.Types.ObjectId, ref: 'ConsultantJuridique', required: true },
 
     avocat: { type: mongoose.Schema.Types.ObjectId, ref: 'Avocat', required: true }, 
-    affaires: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Affaire' }],
+    affaire: { 
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'Affaire',
+        required: true,
+        unique: false // <--- DOIT ÊTRE FALSE (ou supprimez la ligne unique)
+    },
     etat: {
     type: String,
     enum: ['en attente', 'accepté', 'refusé'],

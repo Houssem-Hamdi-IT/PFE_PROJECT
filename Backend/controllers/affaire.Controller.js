@@ -141,15 +141,6 @@ affaireController.getAllAffaires = async (req, res) => {
         path: 'tribunal',
         select: 'nom ville -_id'
       })
-      .populate({
-        path: 'saisies',
-        select: 'numeroSaisie -_id'
-      })
-       
-      .populate({
-        path: 'consignations', 
-        select: 'montant dateConsignation dateRecuperation -_id ' // Récupère la dateConsignation correctement
-      })
       .sort({ createdAt: -1 })
       .lean();
 

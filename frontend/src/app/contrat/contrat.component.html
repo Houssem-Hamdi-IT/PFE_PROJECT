@@ -1,10 +1,11 @@
 <div class="form-card">
   <h2 class="form-title">Créer un contrat</h2>
 
-  <!-- Message PDF généré -->
   <div *ngIf="pdfGenerated" class="alert-success">
     <h3>✅ Contrat généré avec succès</h3>
-    <a [href]="getPdfUrl()" target="_blank">Télécharger le PDF</a>
+    <button type="button" class="btn btn-primary" (click)="telecharger(pdfUrl!)">
+      <i class="fas fa-download"></i> Télécharger le PDF
+    </button>
   </div>
 
   <!-- Formulaire -->
@@ -29,7 +30,7 @@
 
     <!-- Demandeur Nom / Prénom -->
     <div class="form-control">
-      <label for="demandeurNom"><i class="fas fa-user-alt"></i> Nom du consultant Juridique</label>
+      <label for="consultantJuridiqueNom"><i class="fas fa-user-alt"></i> Nom du consultant Juridique</label>
       <input id="consultantJuridiqueNom" formControlName="consultantJuridiqueNom" type="text" placeholder="Nom"/>
       <span class="error" *ngIf="contratForm.get('consultantJuridiqueNom')?.invalid && contratForm.get('consultantJuridiqueNom')?.touched">
         Ce champ est requis
