@@ -1,0 +1,55 @@
+<div class="pdf-container">
+
+  <!-- ALERTS -->
+  <div *ngIf="errorMessage" class="alert error">
+    ⚠ {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert success">
+    ✅ {{ successMessage }}
+  </div>
+
+  <!-- EMPTY -->
+  <div *ngIf="pdfs.length === 0 && !errorMessage" class="empty-state">
+    📄 Aucun contrat disponible
+  </div>
+
+  <!-- GRID -->
+  <div class="pdf-grid" *ngIf="pdfs.length > 0">
+
+    <div class="pdf-card-3d" *ngFor="let pdf of pdfs">
+
+      <!-- ACTIONS -->
+      <div class="pdf-actions">
+        <button class="btn accept" (click)="accepter(pdf._id)">✔ Accepter</button>
+        <button class="btn refuse" (click)="refuser(pdf._id)">✖ Refuser</button>
+      </div>
+
+      <!-- CARD -->
+      <div class="pdf-card">
+
+        <div class="pdf-icon">📄</div>
+
+        <div class="pdf-info">
+          <h3>Contrat</h3>
+          <p>N° {{ pdf.numeroAffaire || 'Inconnu' }}</p>
+        </div>
+
+        <!-- BUTTON OPEN -->
+        <a [href]="pdf.url" target="_blank" class="open-btn">
+          📖 Ouvrir le contrat
+        </a>
+
+        <!-- BUTTON DOWNLOAD -->
+        <a [href]="pdf.url" download class="download-btn">
+          ⬇ Télécharger le contrat
+        </a>
+
+        <div class="shine"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

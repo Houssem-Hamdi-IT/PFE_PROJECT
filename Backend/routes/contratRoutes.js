@@ -6,7 +6,7 @@ const roleMiddleware =require('../middleware/rbac');
 const affaireController = require('../controllers/affaire.Controller');
 
 
-router.post('/ajouterContrat',authenticateToken,roleMiddleware('PersonelJurédique') ,contratController.createContrat);
+router.post('/ajouterContrat',authenticateToken,roleMiddleware('Consultant') ,contratController.createContrat);
 router.get('/Pdfs',authenticateToken,roleMiddleware('Avocat'),contratController.getPdfContratsByAvocat),
 router.put('/:id/accepter', authenticateToken,roleMiddleware('Avocat'),contratController.accepterContrat);
 router.put('/:id/refuser', authenticateToken,roleMiddleware('Avocat'),contratController.refuserContrat);

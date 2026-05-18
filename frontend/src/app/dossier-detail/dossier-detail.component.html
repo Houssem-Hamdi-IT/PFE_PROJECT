@@ -1,0 +1,82 @@
+<div class="dossier-page">
+
+  <!-- HEADER -->
+  <div class="dossier-header">
+    <div class="icon">📂</div>
+    <h2>Détails du dossier</h2>
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="errorMessage" class="error-card">
+    ⚠ {{ errorMessage }}
+  </div>
+
+  <!-- EMPTY -->
+  <div *ngIf="!dossier && !errorMessage" class="empty-card">
+    🔍 Dossier introuvable
+  </div>
+
+  <!-- CARD PRINCIPALE -->
+  <div *ngIf="dossier" class="dossier-card">
+
+    <div class="title">
+      {{ dossier.titre }}
+    </div>
+
+    <div class="grid">
+
+      <div class="info">
+        <span>Numéro d'affaire</span>
+        <p>{{ dossier.numeroAffaire }}</p>
+      </div>
+
+      <div class="info">
+        <span>Date</span>
+        <p>{{ dossier.dateCreation | date:'medium' }}</p>
+      </div>
+
+      <div class="info full">
+        <span>Description</span>
+        <p>{{ dossier.description }}</p>
+      </div>
+
+      <div class="info">
+        <span>Avocat</span>
+        <p *ngIf="dossier.nomAvocat">
+          {{ dossier.nomAvocat }} {{ dossier.prenomAvocat }}
+        </p>
+        <p *ngIf="!dossier.nomAvocat" class="warning">
+          Aucun avocat
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FILES -->
+    <div class="files-section" *ngIf="dossier.imagesFichier?.length">
+
+      <h3>📎 Documents</h3>
+
+      <div class="files-grid">
+        <div
+          class="file-card"
+          *ngFor="let image of dossier.imagesFichier"
+          (click)="openImage(image)"
+        >
+          <img [src]="image" />
+          <div class="overlay">🔍</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="modal" *ngIf="isImageOpen" (click)="closeImage()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <button class="close" (click)="closeImage()">×</button>
+    <img [src]="selectedImage" />
+  </div>
+</div>

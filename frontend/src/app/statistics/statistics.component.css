@@ -1,0 +1,182 @@
+:root {
+  --bg: #f6f8fc;
+  --card: rgba(255, 255, 255, 0.75);
+  --border: rgba(255, 122, 0, 0.12);
+  --text: #111827;
+  --primary: #ff7a00;
+}
+
+/* =======================
+   DASHBOARD CONTAINER
+======================= */
+.statistics-container {
+  min-height: 70vh;
+  padding: 24px;
+
+  background: radial-gradient(circle at top, #807979 0%, var(--bg) 70%);
+
+  /* 🔥 PUSH RIGHT (sidebar space) */
+  margin-left: 285px;
+  margin-right: 20px;
+  margin-top: -30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* =======================
+   ROW GRID (PRO ALIGNMENT)
+======================= */
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* =======================
+   CHART CARD (SMALL + PRO)
+======================= */
+.chart-card-3d {
+  position: relative;
+
+  height: 290px; /* 🔥 reduced size */
+  padding: 14px;
+
+  background: var(--card);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(20, 20, 20, 0.6);
+
+  transition: all 0.25s ease;
+
+  overflow: hidden;
+}
+
+/* =======================
+   HOVER (SOFT 3D PRO)
+======================= */
+.chart-card-3d:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.10),
+    0 0 0 1px rgba(255, 122, 0, 0.18);
+}
+
+/* =======================
+   TITLE
+======================= */
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 10px;
+}
+
+.chart-title::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+/* =======================
+   CHART AREA
+======================= */
+.chart-wrapper-3d {
+  position: relative;
+  height: calc(100% - 35px);
+  width: 100%;
+}
+
+/* =======================
+   GLASS TOP EFFECT
+======================= */
+.chart-glass-effect {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 122, 0, 0.05),
+    transparent 50%
+  );
+
+  pointer-events: none;
+}
+
+/* =======================
+   PIE / DOUGHNUT DEPTH
+======================= */
+.pie-3d,
+.doughnut-3d {
+  position: relative;
+}
+
+.pie-3d::after,
+.doughnut-3d::after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 122, 0, 0.10),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* =======================
+   ENTRY ANIMATION
+======================= */
+.chart-card-3d {
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 1400px) {
+  .charts-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-container {
+    margin-left: 0;
+  }
+
+  .chart-card-3d {
+    height: 280px;
+  }
+}

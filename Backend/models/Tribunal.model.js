@@ -6,13 +6,20 @@ const tribunalSchema = new mongoose.Schema({
   ville: { type: String },
   telephone: { type: String },
   email: { type: String },
-  typeTribunal: { type: String, enum: ['Cour d\'Appel', 'Première Instance','Cassasion'], required: true },
+  typeTribunal: {
+    type: String,
+    enum: ['Cour d\'Appel', 'Première Instance', 'Cassation'],
+    required: true
+  },
   etatTribunal: {
     type: Boolean,
-    required: true, 
-    default: true,  
+    required: true,
+    default: true,
   },
-  imagetribunal: { type: String }, 
+  imagetribunal: { type: String },
 });
 
-module.exports = mongoose.model('Tribunal', tribunalSchema);
+// 🔥 FIX IMPORTANT ANTI-CRASH
+module.exports =
+  mongoose.models.Tribunal ||
+  mongoose.model('Tribunal', tribunalSchema);

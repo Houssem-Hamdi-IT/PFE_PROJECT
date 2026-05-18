@@ -1,7 +1,7 @@
 <div class="form-card">
   <h2 class="form-title">Créer un contrat</h2>
 
-  <!-- Message PDF généré -->
+  <!-- Succès -->
   <div *ngIf="pdfGenerated" class="alert-success">
     <h3>✅ Contrat généré avec succès</h3>
     <a [href]="getPdfUrl()" target="_blank">Télécharger le PDF</a>
@@ -10,93 +10,82 @@
   <!-- Formulaire -->
   <form [formGroup]="contratForm" (ngSubmit)="onSubmit()" class="form-grid">
 
-    <!-- Avocat Nom / Prénom -->
+    <!-- AVOCAT -->
     <div class="form-control">
-      <label for="avocatNom"><i class="fas fa-user-tie"></i> Nom de l'avocat</label>
-      <input id="avocatNom" formControlName="avocatNom" type="text" placeholder="Nom"/>
-      <span class="error" *ngIf="contratForm.get('avocatNom')?.invalid && contratForm.get('avocatNom')?.touched">
-        Ce champ est requis
-      </span>
+      <label>Nom avocat</label>
+      <input formControlName="avocatNom" type="text" />
     </div>
 
     <div class="form-control">
-      <label for="avocatPrenom"><i class="fas fa-user"></i> Prénom de l'avocat</label>
-      <input id="avocatPrenom" formControlName="avocatPrenom" type="text" placeholder="Prénom"/>
-      <span class="error" *ngIf="contratForm.get('avocatPrenom')?.invalid && contratForm.get('avocatPrenom')?.touched">
-        Ce champ est requis
-      </span>
+      <label>Prénom avocat</label>
+      <input formControlName="avocatPrenom" type="text" />
     </div>
 
-    <!-- Demandeur Nom / Prénom -->
+    <!-- CONSULTANT JURIDIQUE -->
     <div class="form-control">
-      <label for="demandeurNom"><i class="fas fa-user-alt"></i> Nom du consultant Juridique</label>
-      <input id="consultantJuridiqueNom" formControlName="consultantJuridiqueNom" type="text" placeholder="Nom"/>
-      <span class="error" *ngIf="contratForm.get('consultantJuridiqueNom')?.invalid && contratForm.get('consultantJuridiqueNom')?.touched">
-        Ce champ est requis
-      </span>
+      <label>Nom consultant juridique</label>
+      <input formControlName="consultantJuridiqueNom" type="text" />
     </div>
 
     <div class="form-control">
-      <label for="consultantJuridiquePrenom"><i class="fas fa-user-circle"></i> Prénom du consultant Juridique</label>
-      <input id="consultantJuridiquePrenom" formControlName="consultantJuridiquePrenom" type="text" placeholder="Prénom"/>
-      <span class="error" *ngIf="contratForm.get('consultantJuridiquePrenom')?.invalid && contratForm.get('consultantJuridiquePrenom')?.touched">
-        Ce champ est requis
-      </span>
+      <label>Prénom consultant juridique</label>
+      <input formControlName="consultantJuridiquePrenom" type="text" />
     </div>
 
-    <!-- Numéro Affaire / Objet -->
+    <!-- AFFAIRE -->
     <div class="form-control">
-      <label for="numeroAffaire"><i class="fas fa-file-alt"></i> Numéro d'affaire</label>
-      <input id="numeroAffaire" formControlName="numeroAffaire" type="text" placeholder="Numéro"/>
+      <label>Numéro affaire</label>
+      <input formControlName="numeroAffaire" type="text" />
     </div>
 
+    <!-- CONTRAT -->
     <div class="form-control">
-      <label for="objet"><i class="fas fa-bullseye"></i> Objet du contrat</label>
-      <input id="objet" formControlName="objet" type="text" placeholder="Objet"/>
-    </div>
-
-    <!-- Montant / Direction -->
-    <div class="form-control">
-      <label for="montant"><i class="fas fa-dollar-sign"></i> Montant</label>
-      <input id="montant" formControlName="montant" type="text" placeholder="Montant"/>
+      <label>Objet</label>
+      <input formControlName="objet" type="text" />
     </div>
 
     <div class="form-control">
-      <label for="direction"><i class="fas fa-location-arrow"></i> Direction</label>
-      <input id="direction" formControlName="direction" type="text" placeholder="Direction"/>
-    </div>
-
-    <!-- Dates (2 par 2) -->
-    <div class="form-control">
-      <label for="dateSignature"><i class="fas fa-calendar-alt"></i> Date de signature</label>
-      <input id="dateSignature" formControlName="dateSignature" type="date"/>
+      <label>Montant</label>
+      <input formControlName="montant" type="number" />
     </div>
 
     <div class="form-control">
-      <label for="dateEffet"><i class="fas fa-calendar-check"></i> Date d'effet</label>
-      <input id="dateEffet" formControlName="dateEffet" type="date"/>
+      <label>Direction</label>
+      <input formControlName="direction" type="text" />
+    </div>
+
+    <!-- DATES -->
+    <div class="form-control">
+      <label>Date signature</label>
+      <input formControlName="dateSignature" type="date" />
     </div>
 
     <div class="form-control">
-      <label for="dateFin"><i class="fas fa-calendar-day"></i> Date de fin</label>
-      <input id="dateFin" formControlName="dateFin" type="date"/>
+      <label>Date effet</label>
+      <input formControlName="dateEffet" type="date" />
     </div>
 
     <div class="form-control">
-      <label for="duree"><i class="fas fa-clock"></i> Durée</label>
-      <input id="duree" formControlName="duree" type="text" placeholder="Durée"/>
+      <label>Date fin</label>
+      <input formControlName="dateFin" type="date" />
     </div>
 
     <div class="form-control">
-      <label for="datePreavis"><i class="fas fa-calendar-minus"></i> Date de préavis</label>
-      <input id="datePreavis" formControlName="datePreavis" type="date"/>
+      <label>Durée</label>
+      <input formControlName="duree" type="text" />
     </div>
 
-    <!-- Submit -->
+    <div class="form-control">
+      <label>Date préavis</label>
+      <input formControlName="datePreavis" type="date" />
+    </div>
+
+    <!-- SUBMIT -->
     <div class="form-submit">
       <button type="submit" [disabled]="contratForm.invalid">
-        <i class="fas fa-save"></i> Créer le contrat
+        Créer contrat
       </button>
     </div>
+
   </form>
 </div>

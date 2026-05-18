@@ -1,0 +1,176 @@
+/* ================= MODAL BACKDROP ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+}
+
+/* ================= MODAL BOX ================= */
+.modal-content {
+  width: 700px;
+
+  background: rgba(0,0,0,0.65);
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: 0 25px 80px rgba(0,0,0,0.9);
+
+  color: white;
+
+  transform-style: preserve-3d;
+
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ================= CLOSE BUTTON ================= */
+.close-btn {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+
+  background: transparent;
+  border: none;
+
+  font-size: 26px;
+  color: white;
+
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #00d4ff;
+}
+
+/* ================= TITLE ================= */
+.title {
+  text-align: center;
+
+  margin-bottom: 20px;
+
+  font-size: 22px;
+
+  background: linear-gradient(45deg, #00d4ff, #ff3d00);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= FORM GRID (2 INPUTS / ROW) ================= */
+.tribunal-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+}
+
+/* FULL WIDTH INPUT (FILE + BUTTON) */
+.form-group:nth-child(6),
+.form-group:nth-child(7),
+.form-group:nth-child(8) {
+  grid-column: span 2;
+}
+
+/* ================= FORM GROUP ================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* LABEL */
+.form-group label {
+  font-size: 13px;
+  color: #ccc;
+}
+
+/* INPUTS */
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  background: rgba(0,0,0,0.5);
+
+  color: white;
+
+  outline: none;
+
+  transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 10px rgba(0,212,255,0.4);
+}
+
+/* ================= FILE INPUT ================= */
+input[type="file"] {
+  background: transparent;
+  border: none;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+.submit-btn {
+  width: 100%;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  background: linear-gradient(45deg, #00ff88, #00d4ff);
+
+  color: black;
+
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(0,255,150,0.5);
+}
+
+/* ================= MESSAGES ================= */
+.success-message {
+  margin-top: 10px;
+  color: #00ff88;
+  text-align: center;
+}
+
+.error-message {
+  margin-top: 10px;
+  color: #ff3d00;
+  text-align: center;
+}

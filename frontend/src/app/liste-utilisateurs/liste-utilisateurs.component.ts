@@ -10,25 +10,31 @@ import { Role } from '../models/role.model';
   styleUrls: ['./liste-utilisateurs.component.css'],
 })
 export class ListeUtilisateursComponent implements OnInit {
+
   utilisateurs: User[] = [];
   filteredUtilisateurs: User[] = [];
+
   searchQuery: string = '';
+
   roles: Role[] = [];
   selectedRole: string = '';
+
   errorMessage: string | null = null;
   isLoading: boolean = true;
+
   isEmailModalOpen: boolean = false;
   selectedUserId: string | null = null;
+
   isRoleModalOpen: boolean = false;
 
-  // Pour la modale de modification
   isEditModalOpen: boolean = false;
   selectedUserToEdit: User | null = null;
 
-  // Pagination
+  // ================= PAGINATION =================
   pageSize: number = 5;
   currentPage: number = 1;
   totalPages: number = 1;
+  pages: number[] = []; // 🔥 FIX MANQUANT
 
   constructor(
     private userService: UserService,
@@ -40,14 +46,15 @@ export class ListeUtilisateursComponent implements OnInit {
     this.fetchRoles();
   }
 
+  // ================= USERS =================
   fetchUtilisateurs(): void {
     this.isLoading = true;
+
     this.userService.getUsersWithDetails().subscribe(
       (data) => {
         this.utilisateurs = data;
-        this.filteredUtilisateurs = data;
+        this.applyFilterAndPagination();
         this.isLoading = false;
-        this.updatePagination();
       },
       (error) => {
         this.errorMessage = 'Erreur lors de la récupération des utilisateurs.';
@@ -58,49 +65,62 @@ export class ListeUtilisateursComponent implements OnInit {
 
   fetchRoles(): void {
     this.roleService.getAllRoles().subscribe(
-      (data) => {
-        this.roles = data;
-      },
-      (error) => {
-        console.error('Erreur lors de la récupération des rôles:', error);
-      }
+      (data) => this.roles = data,
+      (error) => console.error(error)
     );
   }
 
+  // ================= SEARCH =================
   filterUsers(): void {
     this.currentPage = 1;
-    this.updatePagination();
+    this.applyFilterAndPagination();
   }
 
-  updatePagination(): void {
+  // ================= FILTER + PAGINATION =================
+  applyFilterAndPagination(): void {
     const query = this.searchQuery.trim().toLowerCase();
-    const filtered = this.utilisateurs.filter(
-      (u) =>
-        u.nom.toLowerCase().includes(query) ||
-        u.prenom.toLowerCase().includes(query)
+
+    const filtered = this.utilisateurs.filter(u =>
+      u.nom.toLowerCase().includes(query) ||
+      u.prenom.toLowerCase().includes(query)
     );
+
+    // pagination calcul
     this.totalPages = Math.ceil(filtered.length / this.pageSize);
-    const startIndex = (this.currentPage - 1) * this.pageSize;
-    const endIndex = startIndex + this.pageSize;
-    this.filteredUtilisateurs = filtered.slice(startIndex, endIndex);
+
+    // pages array (🔥 FIX HTML ERROR)
+    this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+
+    // slice page
+    const start = (this.currentPage - 1) * this.pageSize;
+    const end = start + this.pageSize;
+
+    this.filteredUtilisateurs = filtered.slice(start, end);
+  }
+
+  // ================= PAGINATION ACTIONS =================
+  goToPage(page: number): void {
+    this.currentPage = page;
+    this.applyFilterAndPagination();
   }
 
   nextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
-      this.updatePagination();
+      this.applyFilterAndPagination();
     }
   }
 
   prevPage(): void {
     if (this.currentPage > 1) {
       this.currentPage--;
-      this.updatePagination();
+      this.applyFilterAndPagination();
     }
   }
 
+  // ================= EDIT =================
   openEditModal(user: User): void {
-    this.selectedUserToEdit = { ...user }; // clone l'utilisateur sélectionné
+    this.selectedUserToEdit = { ...user };
     this.isEditModalOpen = true;
   }
 
@@ -110,54 +130,48 @@ export class ListeUtilisateursComponent implements OnInit {
   }
 
   submitEdit(): void {
-    if (this.selectedUserToEdit && this.selectedUserToEdit._id) {
-      this.userService.updateUser(this.selectedUserToEdit._id, this.selectedUserToEdit).subscribe(
+    if (!this.selectedUserToEdit?._id) return;
+
+    this.userService.updateUser(this.selectedUserToEdit._id, this.selectedUserToEdit)
+      .subscribe(
         (updatedUser) => {
           const index = this.utilisateurs.findIndex(u => u._id === updatedUser._id);
-          if (index !== -1) {
-            this.utilisateurs[index] = updatedUser;
-            this.updatePagination();
-          }
-          alert('Utilisateur mis à jour avec succès !');
+          if (index !== -1) this.utilisateurs[index] = updatedUser;
+
+          this.applyFilterAndPagination();
           this.closeEditModal();
+
+          alert('Utilisateur mis à jour');
         },
-        (error) => {
-          console.error('Erreur lors de la mise à jour:', error);
-          alert('Erreur lors de la mise à jour de l\'utilisateur.');
-        }
+        (error) => console.error(error)
       );
-    }
   }
 
+  // ================= DELETE =================
   supprimerUtilisateur(userId: string): void {
-    if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
-      this.userService.deleteUser(userId).subscribe(
-        () => {
-          this.utilisateurs = this.utilisateurs.filter(u => u._id !== userId);
-          this.filteredUtilisateurs = this.filteredUtilisateurs.filter(u => u._id !== userId);
-          this.updatePagination();
-        },
-        (error) => {
-          console.error('Erreur lors de la suppression de l’utilisateur :', error);
-        }
-      );
-    }
+    if (!confirm('Supprimer cet utilisateur ?')) return;
+
+    this.userService.deleteUser(userId).subscribe(
+      () => {
+        this.utilisateurs = this.utilisateurs.filter(u => u._id !== userId);
+        this.applyFilterAndPagination();
+      },
+      (error) => console.error(error)
+    );
   }
 
+  // ================= ACTIVATE =================
   toggleActivation(userId: string): void {
     this.userService.toggleUserActivation(userId).subscribe(
       () => {
         const user = this.utilisateurs.find(u => u._id === userId);
-        if (user) {
-          user.isActive = !user.isActive;
-        }
+        if (user) user.isActive = !user.isActive;
       },
-      (error) => {
-        console.error('Erreur lors de l’activation/désactivation :', error);
-      }
+      (error) => console.error(error)
     );
   }
 
+  // ================= EMAIL =================
   openEmailModal(userId: string): void {
     this.selectedUserId = userId;
     this.isEmailModalOpen = true;
@@ -168,6 +182,7 @@ export class ListeUtilisateursComponent implements OnInit {
     this.selectedUserId = null;
   }
 
+  // ================= ROLE =================
   openRoleModal(userId: string): void {
     this.selectedUserId = userId;
     this.isRoleModalOpen = true;
@@ -179,19 +194,15 @@ export class ListeUtilisateursComponent implements OnInit {
   }
 
   assignRoleToUser(userId: string, roleId: string): void {
-    if (userId && roleId) {
-      this.roleService.assignRoleToUser(userId, roleId).subscribe(
-        () => {
-          alert('Rôle assigné avec succès!');
-          this.fetchUtilisateurs();
-          this.closeRoleModal();
-        },
-        (error) => {
-          console.error('Erreur lors de l\'assignation du rôle:', error);
-        }
-      );
-    } else {
-      alert('Veuillez sélectionner un utilisateur et un rôle avant de l\'assigner.');
-    }
+    if (!userId || !roleId) return;
+
+    this.roleService.assignRoleToUser(userId, roleId).subscribe(
+      () => {
+        alert('Rôle assigné');
+        this.fetchUtilisateurs();
+        this.closeRoleModal();
+      },
+      (error) => console.error(error)
+    );
   }
 }

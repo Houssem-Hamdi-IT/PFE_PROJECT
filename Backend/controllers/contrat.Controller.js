@@ -15,45 +15,73 @@ contratController.createContrat = async (req, res) => {
     const {
       avocatNom,
       avocatPrenom,
-      ConsultantJuridiqueNom,
-      ConsultantJuridiquePrenom,
+      consultantJuridiqueNom,
+      consultantJuridiquePrenom,
       numeroAffaire,
       etat,
       ...contratData
     } = req.body;
 
     // ✅ Vérification des champs requis
-    if (!avocatNom || !avocatPrenom || !ConsultantJuridiqueNom || !ConsultantJuridiquePrenom || !numeroAffaire) {
+    if (
+      !avocatNom ||
+      !avocatPrenom ||
+      !consultantJuridiqueNom ||
+      !consultantJuridiquePrenom ||
+      !numeroAffaire
+    ) {
       return res.status(400).json({ message: 'Champs requis manquants.' });
     }
 
     // ✅ Trouver l'utilisateur avocat
-    const utilisateurAvocat = await User.findOne({ nom: avocatNom, prenom: avocatPrenom });
+    const utilisateurAvocat = await User.findOne({
+      nom: avocatNom,
+      prenom: avocatPrenom
+    });
+
     if (!utilisateurAvocat) {
       return res.status(404).json({ message: "Utilisateur avocat introuvable." });
     }
 
-    const avocat = await Avocat.findOne({ utilisateur: utilisateurAvocat._id });
+    const avocat = await Avocat.findOne({
+      utilisateur: utilisateurAvocat._id
+    });
+
     if (!avocat) {
       return res.status(404).json({ message: "Avocat introuvable." });
     }
 
-    // ✅ Trouver l'utilisateur demandeur
-    const utilisateurConsultantJuridique = await User.findOne({ nom: Nom, prenom: ConsultantJuridiquePrenom });
-    if (!utilisateurConsultantJuridique) {
-      return res.status(404).json({ message: "Utilisateur demandeur introuvable." });
+    // ✅ Trouver l'utilisateur consultant juridique
+    const utilisateurConsultant = await User.findOne({
+      nom: consultantJuridiqueNom,
+      prenom: consultantJuridiquePrenom
+    });
+
+    if (!utilisateurConsultant) {
+      return res.status(404).json({ message: "Utilisateur consultant juridique introuvable." });
     }
 
-    const consultantJuridique = await ConsultantJuridique.findOne({ utilisateur: utilisateurConsultantJuridique._id });
+    const consultantJuridique = await ConsultantJuridique.findOne({
+      utilisateur: utilisateurConsultant._id
+    });
+
     if (!consultantJuridique) {
-      return res.status(404).json({ message: "consultantJuridique introuvable." });
+      return res.status(404).json({ message: "Consultant juridique introuvable." });
     }
 
     // ✅ Vérifier les affaires
-    const numeroAffaireArray = Array.isArray(numeroAffaire) ? numeroAffaire : [numeroAffaire];
-    const affaires = await Affaire.find({ numeroAffaire: { $in: numeroAffaireArray } });
+    const numeroAffaireArray = Array.isArray(numeroAffaire)
+      ? numeroAffaire
+      : [numeroAffaire];
+
+    const affaires = await Affaire.find({
+      numeroAffaire: { $in: numeroAffaireArray }
+    });
+
     if (affaires.length === 0) {
-      return res.status(404).json({ message: "Aucune affaire trouvée avec les numéros fournis." });
+      return res.status(404).json({
+        message: "Aucune affaire trouvée avec les numéros fournis."
+      });
     }
 
     // ✅ Création du contrat
@@ -62,7 +90,9 @@ contratController.createContrat = async (req, res) => {
       avocat: avocat._id,
       consultantJuridique: consultantJuridique._id,
       affaires: affaires.map(a => a._id),
-      etat: ['en attente', 'accepté', 'refusé'].includes(etat) ? etat : 'en attente'
+      etat: ['en attente', 'accepté', 'refusé'].includes(etat)
+        ? etat
+        : 'en attente'
     });
 
     await contrat.save();
@@ -71,25 +101,39 @@ contratController.createContrat = async (req, res) => {
     avocat.contrats.push(contrat._id);
     await avocat.save();
 
-    // ✅ Génération du fichier PDF
+    // ✅ Génération du PDF
     const fileName = `contrat_${contrat._id}.pdf`;
     const filePath = path.join(__dirname, '../pdfs', fileName);
-    await generateContractPdf(contrat, avocat, consultantJuridique, affaires, filePath);
+
+    await generateContractPdf(
+      contrat,
+      avocat,
+      consultantJuridique,
+      affaires,
+      filePath
+    );
 
     contrat.fichier = fileName;
     await contrat.save();
 
-    // ✅ Créer une notification pour l’avocat
+    // ✅ Notification
     await Notification.create({
       destinataire: utilisateurAvocat._id,
-      message: `Un nouveau contrat a été créé pour vous.`,
+      message: "Un nouveau contrat a été créé pour vous."
     });
 
-    return res.status(201).json(contrat);
+    // ✅ Réponse finale
+    return res.status(201).json({
+      message: "Contrat créé avec succès.",
+      contrat
+    });
 
   } catch (err) {
     console.error('Erreur création contrat :', err);
-    return res.status(500).json({ message: 'Erreur lors de la création du contrat.' });
+    return res.status(500).json({
+      message: 'Erreur lors de la création du contrat.',
+      error: err.message
+    });
   }
 };
 contratController.getPdfContratsByAvocat = async (req, res) => {
@@ -114,7 +158,7 @@ contratController.getPdfContratsByAvocat = async (req, res) => {
       .filter(c => c.fichier)
       .map(c => ({
         _id: c._id,
-        url: `http://localhost:7501/pdfs/${c.fichier}`
+        url: `http://localhost:3030/pdfs/${c.fichier}`
       }));
 
     return res.status(200).json(pdfs);

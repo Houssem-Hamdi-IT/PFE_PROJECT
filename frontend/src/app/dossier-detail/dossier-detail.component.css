@@ -1,0 +1,168 @@
+.dossier-page {
+  padding: 30px;
+  background: #f7f7f7;
+  min-height: 100vh;
+  font-family: Arial;
+}
+
+/* HEADER */
+.dossier-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff7a00;
+  margin-bottom: 20px;
+}
+
+.dossier-header .icon {
+  font-size: 28px;
+}
+
+/* MAIN CARD */
+.dossier-card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border: 1px solid #ffe0c2;
+  transition: 0.3s;
+}
+
+.dossier-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(255,122,0,0.15);
+}
+
+/* TITLE */
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.info {
+  background: #fff8f2;
+  padding: 12px;
+  border-radius: 12px;
+  border-left: 4px solid #ff7a00;
+}
+
+.info span {
+  font-size: 12px;
+  color: #999;
+}
+
+.info p {
+  margin: 5px 0 0;
+  font-weight: bold;
+  color: #333;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+/* FILES */
+.files-section {
+  margin-top: 25px;
+}
+
+.files-section h3 {
+  color: #ff7a00;
+}
+
+.files-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.file-card {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.file-card:hover {
+  transform: scale(1.05);
+}
+
+.file-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,122,0,0.4);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+  transition: 0.3s;
+}
+
+.file-card:hover .overlay {
+  opacity: 1;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  position: relative;
+  max-width: 80%;
+}
+
+.modal-box img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff7a00;
+  border: none;
+  color: white;
+  font-size: 20px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ERROR */
+.error-card, .empty-card {
+  padding: 15px;
+  background: #fff0e6;
+  border-left: 5px solid #ff7a00;
+  border-radius: 10px;
+}

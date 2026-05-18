@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { NgChartsModule } from 'ng2-charts';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms'; 
 import { RouterModule } from '@angular/router';   // <-- ajouté
@@ -27,6 +28,23 @@ import { ConsultantJuridiqueInterfaceComponent } from './consultant-juridique-in
 import { ListeRolesComponent } from './liste-roles/liste-roles.component';
 import { ListAffairesComponent } from './list-affaires/list-affaires.component';
 import { ContratComponent } from './contrat/contrat.component';
+import { NotificationsComponent } from './notifications/notifications.component';
+import { IngoJurediqueComponent } from './ingo-juredique/ingo-juredique.component';
+import { ContratPdfComponent } from './contrat-pdf/contrat-pdf.component';
+import { MesAffairesListeComponent } from './mes-affaires-liste/mes-affaires-liste.component';
+import { TribunalComponent } from './tribunal/tribunal.component';
+import { TribunalListComponent } from './tribunal-list/tribunal-list.component';
+import { RechercheAffaireComponent } from './recherche-affaire/recherche-affaire.component';
+import { SaisieAffaireComponent } from './saisie-affaire/saisie-affaire.component';
+import { ConsignationAffaireComponent } from './consignation-affaire/consignation-affaire.component';
+import { AjouterDossierComponent } from './ajouter-dossier/ajouter-dossier.component';
+import { PayerConsignationComponent } from './payer-consignation/payer-consignation.component';
+import { PayerSaisieComponent } from './payer-saisie/payer-saisie.component';
+import { FactureComponent } from './facture/facture.component';
+import { ChartComponent } from './chart/chart.component';
+import { ListAvocatsComponent } from './list-avocats/list-avocats.component';
+import { DossiersComponent } from './dossiers/dossiers.component';
+import { DossierDetailComponent } from './dossier-detail/dossier-detail.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -50,7 +68,24 @@ import { ContratComponent } from './contrat/contrat.component';
     ConsultantJuridiqueInterfaceComponent,
     ListeRolesComponent,
     ListAffairesComponent,
-    ContratComponent
+    ContratComponent,
+    NotificationsComponent,
+    IngoJurediqueComponent,
+    ContratPdfComponent,
+    MesAffairesListeComponent,
+    TribunalComponent,
+    TribunalListComponent,
+    RechercheAffaireComponent,
+    SaisieAffaireComponent,
+    ConsignationAffaireComponent,
+    AjouterDossierComponent,
+    PayerConsignationComponent,
+    PayerSaisieComponent,
+    FactureComponent,
+    ChartComponent,
+    ListAvocatsComponent,
+    DossiersComponent,
+    DossierDetailComponent
   ],
   imports: [
    BrowserModule,
@@ -58,7 +93,8 @@ import { ContratComponent } from './contrat/contrat.component';
   FormsModule,
   ReactiveFormsModule,   // 👈 AJOUT ICI
   HttpClientModule,
-  RouterModule    // <-- impératif pour routerLink
+  RouterModule ,
+  NgChartsModule   // <-- impératif pour routerLink
   ],
   providers: [],
   bootstrap: [AppComponent]

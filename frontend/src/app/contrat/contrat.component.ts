@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ContratService } from '../core/services/contrat.service'; // Importer le service
+import { ContratService } from '../core/services/contrat.service';
 
 @Component({
   selector: 'app-contrat',
@@ -9,60 +9,85 @@ import { ContratService } from '../core/services/contrat.service'; // Importer l
 })
 export class ContratComponent implements OnInit {
 
-  contratForm: FormGroup;
+  contratForm!: FormGroup;
 
-  pdfUrl: string | undefined;
-  pdfGenerated: boolean = false;
+  pdfUrl: string | null = null;
+  pdfGenerated = false;
 
-  constructor(private fb: FormBuilder, private contratService: ContratService) { 
-    // Initialisation du formulaire avec les champs du template
+  constructor(
+    private fb: FormBuilder,
+    private contratService: ContratService
+  ) {}
+
+  ngOnInit(): void {
     this.contratForm = this.fb.group({
       avocatNom: ['', Validators.required],
       avocatPrenom: ['', Validators.required],
-      demandeurNom: ['', Validators.required],
-      demandeurPrenom: ['', Validators.required],
-      numeroAffaire: [[], Validators.required],
+
+      consultantJuridiqueNom: ['', Validators.required],
+      consultantJuridiquePrenom: ['', Validators.required],
+
+      numeroAffaire: ['', Validators.required],
+
       objet: ['', Validators.required],
       montant: ['', Validators.required],
       direction: [''],
+
       dateSignature: ['', Validators.required],
       dateEffet: ['', Validators.required],
-      duree: [''],
       dateFin: [''],
+      duree: [''],
       datePreavis: [''],
-      etat: ['en attente'] 
+
+      etat: ['en attente']
     });
   }
 
-  ngOnInit(): void {
-  }
-
   onSubmit(): void {
-    if (this.contratForm.valid) {
-      this.contratService.createContrat(this.contratForm.value).subscribe(
-        (response) => {
-          console.log('Contrat créé avec succès', response);
+    if (this.contratForm.invalid) {
+      this.contratForm.markAllAsTouched();
+      return;
+    }
 
-          if (response && response.fichier) {
-            this.pdfUrl = response.fichier;
+    this.pdfGenerated = false;
+    this.pdfUrl = null;
+
+    this.contratService.createContrat(this.contratForm.value)
+      .subscribe({
+        next: (res: any) => {
+
+          console.log('📦 Réponse backend:', res);
+
+          // ✅ CAS 1 : backend retourne contrat dans res.contrat
+          if (res?.contrat?.fichier) {
+            this.pdfUrl = res.contrat.fichier;
+          }
+
+          // ✅ CAS 2 : backend retourne directement fichier
+          else if (res?.fichier) {
+            this.pdfUrl = res.fichier;
+          }
+
+          // ❗ fallback
+          else {
+            console.warn('⚠️ PDF non trouvé dans la réponse');
+          }
+
+          // ✅ afficher succès seulement si PDF existe
+          if (this.pdfUrl) {
             this.pdfGenerated = true;
-          } else {
-            console.error('Le fichier n\'a pas été retourné dans la réponse.');
           }
         },
-        (error) => {
-          console.error('Erreur lors de la création du contrat', error);
+
+        error: (err) => {
+          console.error('❌ Erreur création contrat:', err);
         }
-      );
-    }
+      });
   }
 
   getPdfUrl(): string {
-    // Vérification pour éviter l'erreur si pdfUrl est undefined
-    if (this.pdfUrl) {
-      return `http://localhost:7501/pdfs/${this.pdfUrl}`;
-    } else {
-      return ''; // Retourne une chaîne vide si pdfUrl n'est pas défini
-    }
+    return this.pdfUrl
+      ? `http://localhost:3030/pdfs/${this.pdfUrl}`
+      : '';
   }
 }

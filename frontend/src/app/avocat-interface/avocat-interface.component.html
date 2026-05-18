@@ -1,1 +1,169 @@
-<p>avocat-interface works!</p>
+<div class="dashboard-container">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="navbar-left">
+      <div class="navbar-logo">
+        <div class="logo-circle">⚖️</div>
+        <span>MBM LEGAL</span>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+
+      <!-- Notification -->
+      <div class="notification-icon" (click)="toggleNotifications()">
+        <i class="fa-solid fa-bell"></i>
+
+        <span *ngIf="hasNewNotifications" class="notification-badge">
+          {{ notifications.length }}
+        </span>
+      </div>
+
+      <!-- Notifications -->
+      <div class="notification-panel" *ngIf="showNotificationPanel">
+        <app-notifications></app-notifications>
+      </div>
+
+      <!-- AI -->
+      <div class="chatbot-link" (click)="toggleChatbot()">
+        <i class="fa-solid fa-robot chatbot-icon"></i>
+        <span>Juridique IA</span>
+      </div>
+
+      <!-- User -->
+      <div class="user-box">
+        <img
+          [src]="user.imageprofile || 'assets/images/user-profile.jpg'"
+          class="profile-img"
+        />
+
+        <div class="user-data">
+          <span class="user-name">
+            {{ user.nom }} {{ user.prenom }}
+          </span>
+
+          <span class="user-role">
+            {{ user.role?.nom }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Logout -->
+      <button class="logout-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- CHATBOT -->
+  <div *ngIf="isChatbotVisible" class="chatbot-container">
+    <app-chatbot-juridique></app-chatbot-juridique>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- USER -->
+      <div class="sidebar-header">
+
+        <img
+          class="user-image"
+          [src]="user.imageprofile || 'assets/images/user-profile.jpg'"
+        >
+
+        <h3>{{ user.nom }} {{ user.prenom }}</h3>
+
+        <p>{{ user.role?.nom }}</p>
+
+      </div>
+
+      <!-- MENU -->
+      <ul class="menu">
+
+        <li>
+          <a [routerLink]="['/profile']">
+            <i class="fa-solid fa-user"></i>
+            <span>Profil</span>
+          </a>
+        </li>
+
+        <li class="menu-title">Mes données</li>
+
+        <li>
+          <a [routerLink]="['/avocat-interface/Mes-Affaires']">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>Mes affaires</span>
+          </a>
+        </li>
+
+        <li>
+          <a>
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Mes audiences</span>
+          </a>
+        </li>
+
+        <li class="menu-title">Documents</li>
+
+        <li>
+          <a [routerLink]="['/avocat-interface/Pdfs']">
+            <i class="fa-solid fa-file-contract"></i>
+            <span>Mes contrats</span>
+          </a>
+        </li>
+
+        <li>
+          <a [routerLink]="['/avocat-interface/ajouter-dossier']">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Ajouter dossier</span>
+          </a>
+        </li>
+
+        <li class="menu-title">Paiements</li>
+
+        <li>
+          <a [routerLink]="['/avocat-interface/paiement-consignation']">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <span>Consignation</span>
+          </a>
+        </li>
+
+        <li>
+          <a [routerLink]="['/avocat-interface/paiement-saisie']">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Saisie</span>
+          </a>
+        </li>
+
+        <li class="menu-title">Autres</li>
+
+        <li>
+          <a [routerLink]="['/avocat-interface/factures']">
+            <i class="fa-solid fa-file-invoice"></i>
+            <span>Factures</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <app-spinner *ngIf="isLoading"></app-spinner>
+
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
+
+    </main>
+
+  </div>
+</div>
