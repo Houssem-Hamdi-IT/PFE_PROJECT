@@ -1,291 +1,461 @@
-/* Variables de couleur */
+/* ============================================
+   RECHERCHE AFFAIRE — CSS Pro
+   Cohérent avec MBM LEGAL Dashboard
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap');
+
 :root {
-  --primary-color: #2c3e50;
-  --secondary-color: #3498db;
-  --accent-color: #e74c3c;
-  --light-bg: #f8f9fa;
-  --dark-text: #2c3e50;
-  --light-text: #ecf0f1;
-  --success-color: #27ae60;
-  --error-color: #e74c3c;
-  --info-color: #3498db;
-  --card-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  --primary:       #1a3a6b;
+  --primary-light: #2952a3;
+  --accent:        #c9a84c;
+  --accent-light:  #f0d98b;
+  --bg-page:       #f0f2f7;
+  --bg-card:       #ffffff;
+  --text-primary:  #0f2447;
+  --text-secondary:#64748b;
+  --text-muted:    #94a3b8;
+  --border:        #e2e8f0;
+  --radius:        12px;
+  --radius-sm:     8px;
+  --shadow:        0 2px 16px rgba(15,36,71,0.07);
+  --shadow-md:     0 4px 24px rgba(15,36,71,0.11);
+  --font:          'DM Sans', sans-serif;
 }
 
-/* Structure principale */
-./* =========================
-   MAIN CONTAINER
-========================= */
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
 .recherche-affaire {
-  max-width: 1500px;
-  margin-left: 270px;
-  margin-top: 90px;
-  padding: 30px;
-  min-height: 100vh;
-
-  /* IMAGE BACKGROUND ONLY */
-  background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-
-  font-family: 'Poppins', sans-serif;
-  position: relative;
+  font-family: var(--font);
+  color: var(--text-primary);
+  padding: 8px 0;
+  max-width: 1100px;
 }
 
-/* DARK OVERLAY FOR HD EFFECT */
-.recherche-affaire::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
-  z-index: 0;
-}
-
-/* ALL CONTENT ABOVE BACKGROUND */
-.recherche-affaire > * {
-  position: relative;
-  z-index: 2;
-}
-
+/* ── Titre principal ── */
 .main-title {
-  color: var(--primary-color);
-  font-size: 1.8rem;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--secondary-color);
-  padding-bottom: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* Formulaire */
+.main-title i {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   FORMULAIRE DE RECHERCHE
+   ============================================ */
 .search-form {
-  background-color: white;
-  padding: 15px;
-  border-radius: 6px;
-  box-shadow: var(--card-shadow);
-  margin-bottom: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .form-group label {
-  font-size: 0.95rem;
-  color: var(--primary-color);
-  margin-bottom: 8px;
-  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.form-group label i {
+  color: var(--accent);
+  font-size: 13px;
 }
 
 .form-control {
-  font-size: 0.9rem;
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: #f8fafc;
+  transition: all 0.2s;
+  outline: none;
   width: 100%;
-  transition: border-color 0.2s;
 }
 
 .form-control:focus {
-  border-color: var(--secondary-color);
-  outline: none;
+  border-color: var(--primary-light);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(41,82,163,0.08);
 }
 
+.form-control::placeholder { color: var(--text-muted); }
+
+/* ── Bouton rechercher ── */
 .btn-search {
-  background-color: var(--secondary-color);
-  color: rgb(255, 255, 255);
-  padding: 10px 20px;
+  height: 44px;
+  padding: 0 28px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
   border: none;
-  border-radius: 4px;
-  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 12px;
-}
-.btn-search:hover {
-  background-color: #dd4324;
-}
-
-
-/* Conteneur horizontal */
-.affaire-container {
   display: flex;
-  gap: 15px;
-  margin-top: 15px;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
 }
 
-/* Colonne de gauche - Détails de l'affaire */
-.affaire-details-column {
-  flex: 1;
-  min-width: 0;
+.btn-search:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(26,58,107,0.28);
+  transform: translateY(-1px);
 }
 
+.btn-search:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   MESSAGES
+   ============================================ */
+.message-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.error-message.message-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.success-message.message-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+/* inline error */
+.error-message:not(.message-box) {
+  font-size: 11.5px;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+/* ============================================
+   CONTENEUR PRINCIPAL AFFAIRE
+   ============================================ */
+.affaire-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Section header partagé ── */
 .section-header {
-  background-color: var(--primary-color);
-  color: rgb(240, 21, 21);
-  padding: 12px 15px;
-  border-radius: 6px 6px 0 0;
-  margin-bottom: 0;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
 }
 
 .section-header h3 {
-  margin: 0;
-  font-size: 1.2rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.section-header h3 i {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+/* ============================================
+   COLONNE GAUCHE — DÉTAILS
+   ============================================ */
+.affaire-details-column {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
 }
 
 .details-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 15px;
-  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .detail-card {
-  background-color: white;
-  border-radius: 6px;
-  box-shadow: var(--card-shadow);
   display: flex;
-  padding: 15px;
-  transition: transform 0.2s;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s;
+}
+
+.detail-card:hover {
+  border-color: #c7d2fe;
 }
 
 .detail-icon {
-  font-size: 1.4rem;
-  color: var(--secondary-color);
-  margin-right: 15px;
-  align-self: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.detail-content {
-  flex: 1;
+.detail-icon i {
+  color: var(--primary-light);
+  font-size: 14px;
 }
+
+.detail-content { flex: 1; min-width: 0; }
 
 .detail-label {
-  font-size: 0.8rem;
-  color: #fb0000;
-  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 3px;
 }
 
 .detail-value {
-  font-size: 1rem;
-  color: var(--dark-text);
+  font-size: 14px;
   font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
 }
 
-/* Colonne de droite - Tribunal */
+/* ============================================
+   COLONNE DROITE — TRIBUNAL
+   ============================================ */
 .tribunal-column {
-  flex: 1;
-  min-width: 300px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
 }
 
 .tribunal-card {
-  background-color: white;
-  border-radius: 6px;
-  box-shadow: var(--card-shadow);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
 }
 
 .tribunal-content-container {
   display: flex;
-  padding: 15px;
-  gap: 15px;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-.tribunal-info {
-  flex: 1;
-}
+.tribunal-info { flex: 1; }
 
 .tribunal-field {
   display: flex;
-  margin-bottom: 12px;
-  font-size: 0.95rem;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1f4f9;
 }
 
+.tribunal-field:last-child { border-bottom: none; }
+
 .tribunal-label {
+  font-size: 11px;
   font-weight: 600;
-  color: var(--primary-color);
-  min-width: 60px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 48px;
+  flex-shrink: 0;
+}
+
+.tribunal-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .tribunal-image-container {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-shrink: 0;
 }
 
 .tribunal-image {
-  max-width: 100%;
-  max-height: 150px;
-  border-radius: 4px;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
 }
 
-/* Messages */
-.message-box {
-  padding: 15px;
-  border-radius: 6px;
-  margin: 15px 0;
+/* ── Message tribunal déjà assigné ── */
+.info-message {
   display: flex;
-  align-items: center;
-  font-size: 0.95rem;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
 }
 
 .message-icon {
-  font-size: 1.4rem;
-  margin-right: 12px;
+  font-size: 18px;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
-/* Sélecteur de tribunal */
+.message-content {
+  font-size: 13px;
+  color: #92400e;
+  line-height: 1.6;
+}
+
+/* ── Sélecteur de tribunal ── */
 .tribunal-select-container {
-  background-color: white;
-  padding: 15px;
-  border-radius: 6px;
-  box-shadow: var(--card-shadow);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .select-title {
-  color: var(--primary-color);
-  font-size: 1.1rem;
-  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+
+.select-title i { color: var(--accent); }
 
 .tribunal-select {
+  height: 44px;
   width: 100%;
-  padding: 10px 12px;
-  font-size: 0.9rem;
-  border: 1px solid #00ff33;
-  border-radius: 4px;
-  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-family: var(--font);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: #f8fafc;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
+.tribunal-select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(41,82,163,0.08);
+  background: #fff;
+}
+
+/* ── Bouton assigner ── */
 .btn-assign {
-  background-color: var(--success-color);
-  color: rgb(255, 255, 255);
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
+  height: 44px;
   width: 100%;
+  background: linear-gradient(135deg, var(--accent), #b8902f);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
 }
+
 .btn-assign:hover {
-  background-color: #219653;
+  box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+  transform: translateY(-1px);
 }
-/* Responsive */
-@media (max-width: 768px) {
-  .affaire-container {
-    flex-direction: column;
-  }
-  
-  .tribunal-column {
-    min-width: 100%;
-  }
-  
-  .tribunal-content-container {
-    flex-direction: column;
-  }
-  
-  .tribunal-image {
-    max-height: 1500px;
-    margin-top: 15px;
-  }
+
+/* ============================================
+   LOADING
+   ============================================ */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.loading i { color: var(--primary-light); font-size: 20px; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .affaire-container { grid-template-columns: 1fr; }
+  .search-form { flex-direction: column; align-items: stretch; }
+  .btn-search { justify-content: center; }
 }

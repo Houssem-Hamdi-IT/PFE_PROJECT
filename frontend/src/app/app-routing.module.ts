@@ -39,6 +39,8 @@ import { FactureComponent } from './facture/facture.component';
 import { ListAvocatsComponent } from './list-avocats/list-avocats.component';
 import { DossiersComponent } from './dossiers/dossiers.component';
 import { DossierDetailComponent } from './dossier-detail/dossier-detail.component';
+import { NewPasswordComponent } from './features/auth/pages/new-password/new-password.component';
+import { AffaireJugementComponent } from './affaire-jugement/affaire-jugement.component';
 
 const routes: Routes = [
 
@@ -49,6 +51,10 @@ const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'forgot-password', component: ForgotPasswordComponent },
+    { path: 'reset-password/:token', component: NewPasswordComponent },
+
+    
+
 
   // =====================
   // INTERFACES
@@ -86,6 +92,7 @@ const routes: Routes = [
   {path:'avocats', component: ListAvocatsComponent},
   {path:'dossiers',component:DossiersComponent},
   {path: 'dossier/:id', component: DossierDetailComponent},
+  {path:'affaire-jugement',component:AffaireJugementComponent},
 
   // =====================
   // ADMIN DASHBOARD

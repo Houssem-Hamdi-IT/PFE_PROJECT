@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ContratService } from '../core/services/contrat.service';
+import {  ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-contrat',
   templateUrl: './contrat.component.html',
-  styleUrls: ['./contrat.component.css']
+  styleUrls: ['./contrat.component.css'],
+          encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class ContratComponent implements OnInit {
 

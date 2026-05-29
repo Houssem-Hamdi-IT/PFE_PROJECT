@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 import { AffaireService } from '../core/services/affaire.service';
 import { ChangeDetectorRef } from '@angular/core';  // Importer ChangeDetectorRef
+import {  ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-recherche-affaire',
   templateUrl: './recherche-affaire.component.html',
-  styleUrls: ['./recherche-affaire.component.css']
+  styleUrls: ['./recherche-affaire.component.css'],
+        encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class RechercheAffaireComponent {
   numeroAffaire: string = ''; 

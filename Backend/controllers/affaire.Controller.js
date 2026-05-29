@@ -7,7 +7,9 @@ const ConsultantJuridique = require('../models/consultantJuridique.model');
 const Tribunal=require('../models/tribunal.model');
 const Contrat=require('../models/Contrat.model');
 const Saisie = require('../models/Saisie.model'); 
-const Consignation=require('../models/Consignation.model')
+const Consignation=require('../models/Consignation.model');
+const Jugement=require('../models/Jugement.model');
+
 const { v4: uuidv4 } = require('uuid');
 
 const affaireController = {};
@@ -784,6 +786,39 @@ affaireController.getAllAvocatsWithAffaireCount = async (req, res) => {
     });
   }
 }
+affaireController.supprimerAffaire = async (req, res) => {
+  try {
+
+    const { affaireId } = req.params;
+
+    // Vérifier si l'affaire existe
+    const affaire = await Affaire.findById(affaireId);
+
+    if (!affaire) {
+      return res.status(404).json({
+        success: false,
+        message: "Affaire introuvable"
+      });
+    }
+
+    // Suppression
+    await Affaire.findByIdAndDelete(affaireId);
+
+    return res.status(200).json({
+      success: true,
+      message: "Affaire supprimée avec succès"
+    });
+
+  } catch (error) {
+
+    console.error("Erreur suppression affaire :", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Erreur serveur lors de la suppression de l'affaire",
+      error: error.message
+    });
+  }};
 
 
 

@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { Router } from '@angular/router';
+import {  ViewEncapsulation } from '@angular/core';
+
 @Component({
   selector: 'app-consultant-juridique-interface',
   templateUrl: './consultant-juridique-interface.component.html',
-  styleUrls: ['./consultant-juridique-interface.component.css']
+  styleUrls: ['./consultant-juridique-interface.component.css'],
+      encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class ConsultantJuridiqueInterfaceComponent {
 user: any = {};

@@ -45,6 +45,8 @@ import { ChartComponent } from './chart/chart.component';
 import { ListAvocatsComponent } from './list-avocats/list-avocats.component';
 import { DossiersComponent } from './dossiers/dossiers.component';
 import { DossierDetailComponent } from './dossier-detail/dossier-detail.component';
+import { NewPasswordComponent } from './features/auth/pages/new-password/new-password.component';
+import { AffaireJugementComponent } from './affaire-jugement/affaire-jugement.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -85,7 +87,9 @@ import { DossierDetailComponent } from './dossier-detail/dossier-detail.componen
     ChartComponent,
     ListAvocatsComponent,
     DossiersComponent,
-    DossierDetailComponent
+    DossierDetailComponent,
+    NewPasswordComponent,
+    AffaireJugementComponent
   ],
   imports: [
    BrowserModule,

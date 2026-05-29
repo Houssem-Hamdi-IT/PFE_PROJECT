@@ -1,0 +1,212 @@
+
+/* =========================
+   PAGE FULL SCREEN (NO SCROLL)
+========================= */
+.judgment-page {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px;
+  overflow: hidden;
+
+  background: transparent;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   CONTAINER FIT SCREEN
+========================= */
+.judgment-container {
+  width: 900px;
+  height: 95vh;
+
+  background: #ffffff;
+  border-radius: 14px;
+
+  padding: 18px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  overflow: hidden; /* IMPORTANT: no scroll */
+  border: 1px solid rgba(255,122,0,0.15);
+}
+
+/* =========================
+   HEADER COMPACT
+========================= */
+.judgment-header {
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.judgment-title {
+  font-size: 1.4rem;
+  color: #ff7a00;
+  font-weight: 600;
+}
+
+/* =========================
+   CARD COMPACT 3D
+========================= */
+.card-3d {
+  background: #fff;
+  border-left: 4px solid #ff7a00;
+
+  border-radius: 10px;
+  padding: 12px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =========================
+   TITRES
+========================= */
+h3 {
+  color: #ff7a00;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* =========================
+   FORM COMPACT
+========================= */
+.form-group {
+  margin-bottom: 8px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #444;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* =========================
+   INPUTS HD (COMPACT)
+========================= */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+
+  font-size: 0.9rem;
+
+  background: #fff;
+
+  box-shadow:
+    inset 1px 1px 4px rgba(0,0,0,0.05);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ff7a00;
+
+  box-shadow: 0 0 0 2px rgba(255,122,0,0.15);
+}
+
+/* =========================
+   SEARCH ROW
+========================= */
+.search-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* =========================
+   BUTTON COMPACT 3D
+========================= */
+button {
+  padding: 8px 12px;
+
+  background: #ff7a00;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 0 #c85f00;
+
+  transition: 0.2s;
+}
+
+button:hover:not([disabled]) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+button:active:not([disabled]) {
+  transform: translateY(1px);
+}
+
+/* =========================
+   DETAILS GRID COMPACT
+========================= */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+
+  font-size: 0.85rem;
+}
+
+/* =========================
+   MESSAGES COMPACT
+========================= */
+.message {
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.success {
+  background: #fff3e6;
+  border-left: 3px solid #ff7a00;
+}
+
+.error {
+  background: #ffecec;
+  border-left: 3px solid #d32f2f;
+}
+
+/* =========================
+   REMOVE MOBILE SCROLL ISSUES
+========================= */
+@media (max-width: 768px) {
+  .judgment-container {
+    width: 100%;
+    height: 100vh;
+    padding: 10px;
+  }
+
+  .search-input-group {
+    flex-direction: column;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}

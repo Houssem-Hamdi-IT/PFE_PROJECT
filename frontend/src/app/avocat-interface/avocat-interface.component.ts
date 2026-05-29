@@ -2,11 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../core/services/auth.service';
 import { Router } from '@angular/router';
 import { ContratService } from '../core/services/contrat.service';
+import {  ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-avocat-interface',
   templateUrl: './avocat-interface.component.html',
-  styleUrls: ['./avocat-interface.component.css']
+  styleUrls: ['./avocat-interface.component.css'],
+    encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class AvocatInterfaceComponent implements OnInit {
 

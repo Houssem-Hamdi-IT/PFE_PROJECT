@@ -17,8 +17,9 @@ router.get('/rechercheAffaire/:numeroAffaire',authenticateToken,roleMiddleware('
 router.get('/compatibles/:affaireId',authenticateToken,roleMiddleware('Consultant'),affaireController.getTribunauxCompatible);
 router.post('/assign-consignation',authenticateToken,roleMiddleware('Consultant'),affaireController.assigneConsignation);
 router.post('/assign-saisie',authenticateToken,roleMiddleware('Consultant'),affaireController.assigneSaisie);
-router.post('/assign-jugement',authenticateToken,roleMiddleware('PersonelJurédique'),affaireController.assigneJugement);
-
+router.post('/assign-jugement',authenticateToken,roleMiddleware('Consultant'),affaireController.assigneJugement);
+router.get('/mes-affaires',authenticateToken,roleMiddleware('Avocat'),affaireController.getAffairesByAvocat);
+router.delete('/supprimerAffaire/:affaireId',affaireController.supprimerAffaire);
 router.get('/degre-juridique',authenticateToken,roleMiddleware('Admin'),affaireController.countByDegreJuridique);
 router.get('/count-by-degre-avec-affaires',authenticateToken,roleMiddleware('Admin'),affaireController.countAvocatsByDegreWithAffaires);
 router.get('/payments',authenticateToken,roleMiddleware('Admin'),affaireController.getPaymentStatistics);

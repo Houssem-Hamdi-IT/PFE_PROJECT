@@ -176,4 +176,14 @@ getAllAvocatsWithAffaireCount(): Observable<any[]> {
     })
   );
 }
+supprimerAffaire(affaireId: string): Observable<any> {
+  return this.http.delete(`${this.apiUrl}/supprimerAffaire/${affaireId}`, {
+    headers: this.getAuthHeaders()
+  }).pipe(
+    catchError((error) => {
+      console.error("Erreur lors de la suppression de l'affaire :", error);
+      return throwError(() => new Error("Erreur lors de la suppression de l'affaire."));
+    })
+  );
+}
 }

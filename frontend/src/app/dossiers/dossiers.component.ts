@@ -3,11 +3,14 @@ import { DossierService, Dossier } from '../core/services/dossier.service';
 import { Router } from '@angular/router';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
+import {  ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-dossiers',
   templateUrl: './dossiers.component.html',
-  styleUrls: ['./dossiers.component.css']
+  styleUrls: ['./dossiers.component.css'],
+          encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class DossiersComponent implements OnInit {
   dossiers: Dossier[] = [];

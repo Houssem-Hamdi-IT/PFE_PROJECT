@@ -8,6 +8,7 @@ import { finalize } from 'rxjs/operators';
   styleUrls: ['./list-affaires.component.css']
 })
 export class ListAffairesComponent implements OnInit {
+
   affaires: any[] = [];
   loading: boolean = false;
   errorMsg: string = '';
@@ -25,26 +26,45 @@ export class ListAffairesComponent implements OnInit {
     this.loadAffaires();
   }
 
+  // ===================== LOAD AFFAIRES =====================
   loadAffaires(): void {
     this.loading = true;
     this.errorMsg = '';
+
     this.affaireService.getAllAffaires()
       .pipe(finalize(() => this.loading = false))
       .subscribe({
         next: data => this.affaires = data,
-        error: _ => this.errorMsg = 'Erreur lors de la récupération des affaires'
+        error: () => this.errorMsg = 'Erreur lors de la récupération des affaires'
       });
   }
 
+  // ===================== DELETE AFFAIRE =====================
+  onDelete(affaireId: string): void {
+
+    if (!confirm('Voulez-vous vraiment supprimer cette affaire ?')) {
+      return;
+    }
+
+    this.affaireService.supprimerAffaire(affaireId)
+      .subscribe({
+        next: (res) => {
+          console.log('Affaire supprimée avec succès:', res);
+          this.loadAffaires(); // refresh list
+        },
+        error: (err) => {
+          console.error('Erreur suppression:', err);
+          this.errorMsg = err.message || 'Erreur lors de la suppression';
+        }
+      });
+  }
+
+  // ===================== EDIT =====================
   onEdit(affaireId: string): void {
     console.log('Modifier l\'affaire avec ID:', affaireId);
   }
 
-  onDelete(affaireId: string): void {
-    console.log('Supprimer l\'affaire avec ID:', affaireId);
-  }
-
-  // Méthode pour afficher la modale d'assignation d'un avocat
+  // ===================== ASSIGN MODAL =====================
   onAssign(affaireId: string): void {
     this.selectedAffaireId = affaireId;
     this.modalError = '';
@@ -65,11 +85,11 @@ export class ListAffairesComponent implements OnInit {
       });
   }
 
-  // Méthode pour assigner un avocat à une affaire
+  // ===================== ASSIGN AVOCAT =====================
   assignerAvocat(utilisateurId: string): void {
-    this.modalError = '';  // Réinitialiser l'erreur avant de commencer l'assignation
+    this.modalError = '';
     this.modalLoading = true;
-  
+
     this.affaireService.assignAvocatToAffaire(utilisateurId, this.selectedAffaireId)
       .pipe(finalize(() => this.modalLoading = false))
       .subscribe({
@@ -80,16 +100,18 @@ export class ListAffairesComponent implements OnInit {
         },
         error: err => {
           console.error('Erreur lors de l\'assignation:', err);
-          this.modalError = err.message || 'Erreur serveur';  // Afficher le message d'erreur
+          this.modalError = err.message || 'Erreur serveur';
         }
       });
   }
 
+  // ===================== FORMAT DATE =====================
   formatDate(date: string): string {
     const parsedDate = new Date(date);
     return !isNaN(parsedDate.getTime()) ? parsedDate.toLocaleDateString() : '—';
   }
 
+  // ===================== CLOSE MODAL =====================
   fermerModal(): void {
     this.showModal = false;
   }

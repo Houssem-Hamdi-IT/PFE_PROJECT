@@ -1,12 +1,11 @@
 <div class="dashboard-container">
 
-  <!-- NAVBAR -->
+  <!-- ================= NAVBAR ================= -->
   <header class="navbar">
 
     <div class="navbar-left">
       <div class="navbar-logo">
-        <div class="logo-circle">⚖️</div>
-        <span>MBM LEGAL</span>
+        ⚖️ <span>MBM LEGAL</span>
       </div>
     </div>
 
@@ -21,14 +20,13 @@
         </span>
       </div>
 
-      <!-- Notifications -->
       <div class="notification-panel" *ngIf="showNotificationPanel">
         <app-notifications></app-notifications>
       </div>
 
-      <!-- AI -->
+      <!-- Chatbot -->
       <div class="chatbot-link" (click)="toggleChatbot()">
-        <i class="fa-solid fa-robot chatbot-icon"></i>
+        <i class="fa-solid fa-robot"></i>
         <span>Juridique IA</span>
       </div>
 
@@ -58,24 +56,23 @@
     </div>
   </header>
 
-  <!-- CHATBOT -->
+  <!-- ================= CHATBOT ================= -->
   <div *ngIf="isChatbotVisible" class="chatbot-container">
     <app-chatbot-juridique></app-chatbot-juridique>
   </div>
 
-  <!-- CONTENT -->
+  <!-- ================= CONTENT ================= -->
   <div class="content-wrapper">
 
-    <!-- SIDEBAR -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
 
-      <!-- USER -->
       <div class="sidebar-header">
 
         <img
           class="user-image"
           [src]="user.imageprofile || 'assets/images/user-profile.jpg'"
-        >
+        />
 
         <h3>{{ user.nom }} {{ user.prenom }}</h3>
 
@@ -83,7 +80,6 @@
 
       </div>
 
-      <!-- MENU -->
       <ul class="menu">
 
         <li>
@@ -93,7 +89,7 @@
           </a>
         </li>
 
-        <li class="menu-title">Mes données</li>
+        <li class="menu-title">Affaires</li>
 
         <li>
           <a [routerLink]="['/avocat-interface/Mes-Affaires']">
@@ -102,10 +98,18 @@
           </a>
         </li>
 
+
         <li>
-          <a>
-            <i class="fa-solid fa-calendar-days"></i>
-            <span>Mes audiences</span>
+          <a [routerLink]="['/consignation-affaire']">
+            <i class="fa-solid fa-money-bill"></i>
+            <span>Consignation</span>
+          </a>
+        </li>
+
+        <li>
+          <a [routerLink]="['/saisie-affaire']">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Saisie</span>
           </a>
         </li>
 
@@ -114,13 +118,13 @@
         <li>
           <a [routerLink]="['/avocat-interface/Pdfs']">
             <i class="fa-solid fa-file-contract"></i>
-            <span>Mes contrats</span>
+            <span>Contrats</span>
           </a>
         </li>
 
         <li>
           <a [routerLink]="['/avocat-interface/ajouter-dossier']">
-            <i class="fa-solid fa-circle-plus"></i>
+            <i class="fa-solid fa-folder-plus"></i>
             <span>Ajouter dossier</span>
           </a>
         </li>
@@ -129,24 +133,15 @@
 
         <li>
           <a [routerLink]="['/avocat-interface/paiement-consignation']">
-            <i class="fa-solid fa-money-bill-wave"></i>
+            <i class="fa-solid fa-credit-card"></i>
             <span>Consignation</span>
           </a>
         </li>
 
         <li>
           <a [routerLink]="['/avocat-interface/paiement-saisie']">
-            <i class="fa-solid fa-credit-card"></i>
+            <i class="fa-solid fa-wallet"></i>
             <span>Saisie</span>
-          </a>
-        </li>
-
-        <li class="menu-title">Autres</li>
-
-        <li>
-          <a [routerLink]="['/avocat-interface/factures']">
-            <i class="fa-solid fa-file-invoice"></i>
-            <span>Factures</span>
           </a>
         </li>
 
@@ -154,7 +149,7 @@
 
     </aside>
 
-    <!-- MAIN -->
+    <!-- ================= MAIN ================= -->
     <main class="main-content">
 
       <app-spinner *ngIf="isLoading"></app-spinner>

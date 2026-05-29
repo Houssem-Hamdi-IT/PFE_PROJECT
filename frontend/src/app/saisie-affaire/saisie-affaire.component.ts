@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 import { AffaireService } from '../core/services/affaire.service';
 import { Router } from '@angular/router';
+import {  ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-saisie-affaire',
   templateUrl: './saisie-affaire.component.html',
-  styleUrls: ['./saisie-affaire.component.css']
+  styleUrls: ['./saisie-affaire.component.css'],
+          encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class SaisieAffaireComponent {
 

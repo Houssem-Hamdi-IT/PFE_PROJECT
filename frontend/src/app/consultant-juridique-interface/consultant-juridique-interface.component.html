@@ -1,24 +1,36 @@
 <div class="dashboard-container">
 
-  <!-- NAVBAR -->
+  <!-- ================= NAVBAR ================= -->
   <header class="navbar">
+
     <div class="navbar-left">
-      <div class="navbar-logo">⚖️ <span>MBM</span></div>
-    </div>
-    <div class="navbar-right">
-      <div class="chatbot-link" (click)="toggleChatbot()" style="cursor:pointer;">
-        <img src="assets/chatbot.png" alt="Chatbot IA" class="chatbot-icon" />
-        <span>Juridique-IA</span>
+      <div class="navbar-logo">
+        ⚖️ <span>MBM LEGAL</span>
       </div>
-      <span class="user-name">{{ user.nom }} {{ user.prenom }}</span>
-      <img [src]="user.imageprofile || 'assets/images/user-profile.jpg'" alt="Profil" class="profile-img"/>
+    </div>
+
+    <div class="navbar-right">
+
+      <!-- Chatbot -->
+      <div class="chatbot-link" (click)="toggleChatbot()">
+        <i class="fa-solid fa-robot"></i>
+        <span>Juridique IA</span>
+      </div>
+
+      <!-- User -->
+      <div class="user-box">
+        <img [src]="user.imageprofile || 'assets/images/user-profile.jpg'" alt="Profil" />
+        <div>
+          <div class="user-name">{{ user.nom }} {{ user.prenom }}</div>
+          <div class="user-role">Administrateur</div>
+        </div>
+      </div>
+
+      <!-- Logout -->
       <button class="logout-btn" (click)="logout()" aria-label="Déconnexion">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-          <polyline points="16 17 21 12 16 7"/>
-          <line x1="21" y1="12" x2="9" y2="12"/>
-        </svg>
+        <i class="fa-solid fa-right-from-bracket"></i>
       </button>
+
     </div>
   </header>
 
@@ -27,42 +39,51 @@
     <app-chatbot-juridique></app-chatbot-juridique>
   </div>
 
-  <!-- CONTENT -->
+  <!-- ================= CONTENT ================= -->
   <div class="content-wrapper">
 
-    <!-- SIDEBAR PRO -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
       <div class="sidebar-header">
-        <div class="user-info">
-          <img class="user-image" [src]="user.imageprofile || 'assets/images/user-profile.jpg'" alt="Profil">
-          <div class="user-details">
-            <span class="user-name">{{ user.nom }} {{ user.prenom }}</span>
-            <span class="user-role">Administrateur</span>
-          </div>
-        </div>
+        <img [src]="user.imageprofile || 'assets/images/user-profile.jpg'" alt="Profil" />
+        <h3>{{ user.nom }} {{ user.prenom }}</h3>
+        <p>Consultant Juridique</p>
       </div>
 
       <ul class="menu">
-        <li><i class="icon">👤</i> <a [routerLink]="['/profile']">Profil</a></li>
 
-        <li class="menu-title">Affaires</li>
-        <li><i class="icon">➕</i> <a href="#" (click)="openAddAffaireModal(); $event.preventDefault()">Ajouter affaire</a></li>
-        <li><i class="icon">📤</i> <a [routerLink]="['../list-affaires']">Affecter avocat</a></li>
-        <li><i class="icon">⚖️</i> <a [routerLink]="['/affaire-jugement']">Affecter jugement</a></li>
-        <li><i class="icon">💰</i> <a [routerLink]="['/consignation-affaire']">Affecter consignation</a></li>
-        <li><i class="icon">🏛️</i> <a [routerLink]="['/recherche-affaire']">Affecter tribunal</a></li>
-        <li><i class="icon">⚖️</i> <a [routerLink]="['/saisie-affaire']">Affecter saisie</a></li>
+        <li><a [routerLink]="['/profile']">👤 Profil</a></li>
 
-        <li class="menu-title">Contrats</li>
-        <li><i class="icon">📄</i> <a [routerLink]="['/contrat']">Créer contrat</a></li>
-        <li class="menu-title">Dossiers & Avocats</li>
-        <li><i class="icon">👨‍⚖️</i> <a [routerLink]="['/avocats']">Avocats</a></li>
-        <li><i class="icon">📁</i> <a [routerLink]="['/dossiers']">Dossiers</a></li>
+        <li class="title">AFFAIRES</li>
+        <li><a href="#" (click)="openAddAffaireModal(); $event.preventDefault()">➕ Ajouter affaire</a></li>
+        <li><a [routerLink]="['../list-affaires']">📤 Affecter avocat</a></li>
+        <li><a [routerLink]="['/affaire-jugement']">⚖️ Affecter jugement</a></li>
+        <li><a [routerLink]="['/consignation-affaire']">💰 Affecter consignation</a></li>
+        <li><a [routerLink]="['/recherche-affaire']">🏛️ Affecter tribunal</a></li>
+        <li><a [routerLink]="['/saisie-affaire']">⚖️ Affecter saisie</a></li>
+
+        <li class="title">CONTRATS</li>
+        <li><a [routerLink]="['/contrat']">📄 Créer contrat</a></li>
+
+        <li class="title">DOSSIERS & AVOCATS</li>
+        <li><a [routerLink]="['/avocats']">👨‍⚖️ Avocats</a></li>
+        <li><a [routerLink]="['/dossiers']">📁 Dossiers</a></li>
+
       </ul>
+
     </aside>
 
-    <!-- MAIN CONTENT -->
-  
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <app-spinner *ngIf="isLoading"></app-spinner>
+
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
+
+    </main>
 
     <app-add-affaire *ngIf="isAddAffaireModal" (close)="closeAddAffaireModal()"></app-add-affaire>
 

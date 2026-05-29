@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 import { AffaireService } from '../core/services/affaire.service';
 import { Router } from '@angular/router';
+import {  ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-consignation-affaire',
   templateUrl: './consignation-affaire.component.html',
-  styleUrls: ['./consignation-affaire.component.css']
+  styleUrls: ['./consignation-affaire.component.css'],
+          encapsulation: ViewEncapsulation.None  // ← ajoute cette ligne
+
 })
 export class ConsignationAffaireComponent {
   numeroAffaire: string = '';
